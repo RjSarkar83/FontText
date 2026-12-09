@@ -1,6 +1,6 @@
 # अ·A·অ Alphabet Designer
 
-Creative Suite se **Alphabet Designer** kholein. Is workspace mein chaar in-app tabs hain: **Font Designer**, **Calligraphy Lab**, **Typography Studio**, aur **Print & Stationery Studio**. Tab badalte waqt app se bahar nahi jaana padta; calligraphy aur typography ke tools isi workspace ke andar khulte hain. English, Hindi aur Bangla ke liye multilingual starter outlines pehle se loaded hain:
+Creative Suite se **Alphabet Designer** kholein. Is workspace mein paanch in-app tabs hain: **Font Designer**, **Calligraphy Lab**, **Typography Studio**, **Print & Stationery Studio**, aur **Gallery** (A–Z Sector Tours). Tab badalte waqt app se bahar nahi jaana padta; calligraphy aur typography ke tools isi workspace ke andar khulte hain. English, Hindi aur Bangla ke liye multilingual starter outlines pehle se loaded hain:
 
 1. **Font ka naam** — top bar mein family name set karein.
 2. **Bhasha aur akshar chunein** — left panel se English / हिंदी / বাংলা select karke glyph par tap karein.
