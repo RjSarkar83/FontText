@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypeStudio India Pro — Experimental Typography & Poster Lab | ArtViSiON</title>
+<meta name="description" content="Pro-level Indian typography poster lab with experimental Devanagari layouts, vintage sign-painting templates, print textures, image layers and advanced type effects.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2314213D'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23FF6B1A' font-family='Arial Black'>Aa</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Cormorant+Garamond:wght@600;700&family=DM+Mono:wght@400;500&family=Hind:wght@400;600;700&family=Montserrat:wght@400;600;700;800;900&family=Mukta:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@400;600;700;800&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--navy:#14213D;--orange:#E85D04;--cream:#FAF3E3;--line:#E6DDCB;--muted:#6B7280}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#EDE7DA;color:#1F2937;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+  button{font-family:inherit;cursor:pointer}
+  /* Header */
+  header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 18px;flex-wrap:wrap;box-shadow:0 2px 12px rgba(0,0,0,.2);z-index:10}
+  .logo{display:flex;align-items:center;gap:12px;margin-right:auto}
+  .logo-badge{width:44px;height:44px;background:var(--orange);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Archivo Black',Arial Black,sans-serif;font-size:20px;color:#fff}
+  .logo h1{font-size:19px;line-height:1.1}
+  .logo h1 span{color:#FFB703}
+  .logo p{font-size:11px;color:#CBD5E1;letter-spacing:.5px}
+  .hbtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);padding:8px 13px;border-radius:8px;font-size:13px;font-weight:600}
+  .hbtn:hover{background:rgba(255,255,255,.22)}
+  .hbtn.primary{background:var(--orange);border-color:var(--orange);font-size:14px;padding:10px 18px}
+  .hbtn.primary:hover{background:#C94F02}
+  .hbtn:disabled{opacity:.4;cursor:not-allowed}
+  /* Layout */
+  main{flex:1;display:flex;min-height:0}
+  aside{background:#FFFDF7;overflow-y:auto;padding:16px;width:285px;flex-shrink:0}
+  aside.left{border-right:1px solid var(--line)}
+  aside.right{border-left:1px solid var(--line);width:305px}
+  .center{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:20px 16px 30px;background:radial-gradient(circle at 30% 20%,#F5EFE0,#E4DCC8)}
+  aside h2{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--navy);margin:20px 0 10px}
+  aside h2:first-child{margin-top:0}
+  aside p.small{font-size:12px;color:var(--muted);line-height:1.5}
+  /* Templates */
+  .tpl-card{border:2px solid var(--line);border-radius:10px;padding:14px 12px;margin-bottom:10px;cursor:pointer;background:#fff;text-align:center;transition:.15s}
+  .tpl-card:hover{border-color:var(--orange);transform:translateY(-1px)}
+  .tpl-card.active{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,93,4,.18)}
+  .tpl-preview{font-weight:900;line-height:1.05;margin-bottom:6px}
+  .tpl-card b{font-size:13px;color:var(--navy);display:block}
+  .tpl-card span{font-size:11px;color:var(--muted)}
+  /* Controls */
+  label.lbl{display:block;font-size:12px;font-weight:700;color:#374151;margin:12px 0 5px}
+  input[type=text],textarea,select{width:100%;padding:9px 10px;border:1.5px solid #D8CDB2;border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
+  textarea{resize:vertical;min-height:58px;line-height:1.4}
+  input[type=range]{width:100%;accent-color:var(--orange)}
+  input[type=color]{width:52px;height:38px;border:1.5px solid #D8CDB2;border-radius:8px;padding:2px;background:#fff;cursor:pointer}
+  .row{display:flex;gap:8px;align-items:center}
+  .row>*{flex:1}
+  .val{font-size:12px;font-weight:700;color:var(--orange);min-width:42px;text-align:right}
+  .swatches{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+  .sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #D8CDB2;cursor:pointer}
+  .sw:hover{transform:scale(1.12)}
+  .grad-btn{height:34px;border-radius:8px;border:2px solid #fff;box-shadow:0 0 0 1px #D8CDB2;cursor:pointer;flex:1}
+  .btn{width:100%;padding:10px;border-radius:9px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:13px;margin-bottom:8px}
+  .btn:hover{background:var(--navy);color:#fff}
+  .btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+  .btn.orange:hover{background:#C94F02}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .phrase-wrap{display:flex;flex-wrap:wrap;gap:6px}
+  .phrase{background:var(--cream);border:1px solid var(--line);padding:6px 11px;border-radius:20px;font-size:13px;font-weight:600}
+  .phrase:hover{background:var(--orange);color:#fff;border-color:var(--orange)}
+  .align-row{display:flex;gap:6px}
+  .align-row button{flex:1;padding:8px;border:1.5px solid #D8CDB2;background:#fff;border-radius:8px;font-size:15px;font-weight:700}
+  .align-row button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .help{background:#FFF3E2;border:1px solid #F5D9B0;border-radius:10px;padding:12px;font-size:12.5px;line-height:1.6;color:#7C4A03;margin-top:14px}
+  /* Canvas */
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:10px;width:100%}
+  .toolstrip{width:100%;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin:0 0 12px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 12px #14213d12}
+  .drawTool{border:1px solid #D8CDB2;border-radius:7px;background:#fff;color:#14213D;padding:7px 9px;font-size:11px;font-weight:750;cursor:pointer}
+  .drawTool:hover,.drawTool.active{background:#14213D;color:#fff;border-color:#14213D}
+  .drawControl{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#374151}.drawControl input[type=range]{width:88px}.drawControl input[type=color]{width:30px;height:28px;border:0;padding:0;background:none}
+  .pill{background:#fff;border:1px solid var(--line);border-radius:20px;padding:7px 14px;font-size:12.5px;font-weight:600;color:#374151}
+  .pill select{border:none;font-weight:700;color:var(--navy);background:transparent;outline:none}
+  #canvasWrap{box-shadow:0 18px 50px rgba(20,33,61,.28);border-radius:4px;line-height:0;background:#fff}
+  #posterCanvas{width:min(88vw,520px);height:auto;touch-action:none;cursor:grab;display:block}
+  #posterCanvas:active{cursor:grabbing}
+  .hint{font-size:12.5px;color:#6B7280;margin-top:12px;text-align:center}
+  /* Layers */
+  .layer-item{display:flex;align-items:center;gap:7px;padding:8px 9px;border:1.5px solid var(--line);border-radius:9px;margin-bottom:7px;background:#fff;cursor:pointer;font-size:13px}
+  .layer-item.selected{border-color:var(--orange);background:#FFF7ED}
+  .layer-item .name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  .layer-item button{border:none;background:#F3F0E6;width:26px;height:26px;border-radius:6px;font-size:12px}
+  .layer-item button:hover{background:var(--orange);color:#fff}
+  .empty-box{border:2px dashed #D8CDB2;border-radius:10px;padding:18px 12px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+  .hidden{display:none!important}
+  footer{background:var(--navy);color:#94A3B8;font-size:11.5px;text-align:center;padding:7px}
+  @media(max-width:980px){
+    body{overflow:auto;height:auto}
+    main{flex-direction:column}
+    aside{width:100%;overflow:visible}
+    aside.left{order:1} .center{order:2} aside.right{order:3}
+    #posterCanvas{width:min(94vw,520px)}
+  }
+  @media print{
+    @page{margin:0}
+    html,body{height:auto;min-height:0;overflow:visible;background:#fff}
+    header,aside,footer,.toolbar,.toolstrip,.hint{display:none!important}
+    main{display:block;overflow:visible}.center{display:block;overflow:visible;padding:0;background:#fff}
+    #canvasWrap{box-shadow:none;border-radius:0;line-height:0}
+    #posterCanvas{display:block;width:auto!important;height:auto;max-width:100vw;max-height:100vh;margin:0 auto}
+  }
+  /* TypeStudio Pro workspace skin */
+  :root{color-scheme:dark;--navy:#111721;--orange:#ff7657;--cream:#202633;--line:#2b3240;--muted:#98a3b4}
+  body{background:#090c11;color:#e8ebf1;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{background:#11151d;color:#f2f4f7;border-bottom:1px solid #2b303c;box-shadow:0 4px 18px #0006;padding:9px 14px;gap:9px}
+  .logo{gap:10px}.logo-badge{background:linear-gradient(135deg,#ff704f,#ffc35d);color:#1a1715;border-radius:11px;box-shadow:0 5px 18px #ff704f24}
+  .logo h1{font-size:16px;letter-spacing:.01em}.logo h1 span{color:#ffc45c}.logo p{font-size:9px;color:#929daf;letter-spacing:.13em}
+  .hbtn{background:#1a202a;color:#dde2ea;border:1px solid #373f4e;padding:8px 10px;border-radius:8px;font-size:10px;font-weight:750;transition:.15s}
+  .hbtn:hover{background:#262f3c;border-color:#657083}.hbtn.primary{background:#ff7657;border-color:#ff7657;color:#211512}.hbtn.primary:hover{background:#ff8b70}
+  main{background:#0b0e14;min-height:0}
+  aside{background:#11151d;color:#e1e5ec;padding:14px;scrollbar-color:#394151 #11151d}
+  aside.left{border-right:1px solid #292f3b;width:274px}aside.right{border-left:1px solid #292f3b;width:292px}
+  aside h2{color:#e4e8ee;font-size:10px;letter-spacing:.13em;border-bottom:1px solid #262d38;padding-bottom:8px;margin:18px 0 9px}
+  aside p.small{color:#9ca7b8}label.lbl{color:#b8c1cf;font-size:10px}
+  input[type=text],textarea,select{background:#171c25;color:#ecedf2;border:1px solid #343c49;border-radius:7px;font-size:12px}
+  input[type=color]{background:#171c25;border-color:#39414f}.row{gap:7px}
+  .sw{border-color:#171b23;box-shadow:0 0 0 1px #434c5c}.grad-btn{border-color:#171b23;box-shadow:0 0 0 1px #434c5c}
+  .tpl-card{background:#171c25;border:1px solid #303846;border-radius:10px;padding:10px;margin-bottom:7px;text-align:left;color:#e5e8ef;display:grid;grid-template-columns:60px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;min-height:70px}
+  .tpl-card:hover{background:#1d2430;border-color:#ff7657;transform:translateY(-1px)}.tpl-card.active{background:#29201e;border-color:#ff7657;box-shadow:0 0 0 2px #ff76572a}
+  .tpl-preview{grid-row:1/3;grid-column:1;width:60px;height:48px;margin:0;display:grid;place-items:center;border-radius:7px;background:linear-gradient(135deg,#222b36,#343d49);font-size:12px!important;overflow:hidden}
+  .tpl-card b{color:#f0f2f6;font-size:11px}.tpl-card span{color:#9ea9b9;font-size:9px;line-height:1.35}
+  .btn{background:#171c25;color:#e0e5ed;border-color:#363e4c;font-size:11px}.btn:hover{background:#252d39;color:#fff;border-color:#687488}.btn.orange{background:#ff7657;border-color:#ff7657;color:#201411}.btn.orange:hover{background:#ff8b70}
+  .phrase{background:#1a202a;border-color:#363e4c;color:#cdd4df;font-size:11px}.phrase:hover{background:#ff7657;color:#1c1310;border-color:#ff7657}
+  .align-row button{background:#171c25;border-color:#363e4c;color:#cbd3df}.align-row button.active{background:#ff7657;color:#211411;border-color:#ff7657}
+  .help{background:#1b2028;border-color:#39414d;color:#bdc5d0;font-size:11px}.help b{color:#ffc371}
+  .center{background:radial-gradient(ellipse at 50% 35%,#1c222d,#10131a 65%,#0b0e14);padding:14px 18px 20px}
+  .toolbar{gap:6px;margin-bottom:8px}.pill{background:#161b24;border-color:#2d3542;color:#aeb8c7;font-size:9px;padding:6px 9px}
+  .toolstrip{background:#141922;border-color:#2e3542;box-shadow:0 8px 24px #0004;padding:7px;gap:5px}
+  .drawTool{background:#1a202a;color:#c1cad7;border-color:#363e4c;font-size:10px;padding:7px 9px}.drawTool:hover{background:#252d39;color:#fff}.drawTool.active{background:#ff7657;border-color:#ff7657;color:#201411}
+  .drawControl{color:#bac3d0;font-size:9px}.drawControl input[type=range]{accent-color:#ff7657}.drawControl input[type=color]{background:#171c25}
+  #canvasWrap{padding:5px;background-color:#202530;background-image:linear-gradient(45deg,#29303b 25%,transparent 25%),linear-gradient(-45deg,#29303b 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#29303b 75%),linear-gradient(-45deg,transparent 75%,#29303b 75%);background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0;border:1px solid #343c49;border-radius:5px;box-shadow:0 24px 65px #0009}
+  #posterCanvas{box-shadow:0 8px 25px #0008}
+  .layer-item{background:#171c25;border-color:#2f3744;color:#dbe1e9;font-size:11px}.layer-item.selected{background:#30211e;border-color:#ff7657}.layer-item button{background:#252c37;color:#cbd2dd}.layer-item button:hover{background:#ff7657;color:#211411}
+  .empty-box{border-color:#343d4c;background:#151a22;color:#aab4c3}.empty-box b{color:#f2c17a}
+  footer{background:#10141b;border-top:1px solid #292f3a;color:#7d899a;font-size:9px;padding:6px}
+  input[type=range]{accent-color:#ff7657}
+  ::-webkit-scrollbar{width:9px;height:8px}::-webkit-scrollbar-thumb{background:#394252;border-radius:99px}::-webkit-scrollbar-track{background:#10141b}
+
+/* Minimal light skin used when TypeStudio is opened inside Alphabet Designer. */
+:root{color-scheme:light;--navy:#f7f7f5;--orange:#a64e32;--cream:#f5f4f0;--line:#e3e4df;--muted:#73786f}
+body{background:#f7f7f5;color:#252820}header{background:#fff;color:#22251f;border-bottom:1px solid var(--line);box-shadow:none}.logo-badge{background:#f5eee9;color:var(--orange);box-shadow:none}.logo h1{color:#252820}.logo h1 span{color:var(--orange)}.logo p{color:#777b73}.hbtn{background:#fff;color:#434840;border-color:var(--line)}.hbtn:hover{background:#f5f4f0;color:#252820}.hbtn.primary{background:var(--orange);color:#fff;border-color:var(--orange)}main{background:#f7f7f5}aside{background:#fff;color:#272a24}aside.left{border-right-color:var(--line)}aside.right{border-left-color:var(--line)}aside h2{color:#51564d;border-color:var(--line)}aside p.small,label.lbl{color:#666b62}input[type=text],textarea,select{background:#fff;color:#252820;border-color:var(--line)}.tpl-card{background:#fff;color:#292c26;border-color:var(--line);box-shadow:none}.tpl-card:hover,.tpl-card.active{background:#fbf8f6;border-color:#d1b2a4;box-shadow:none}.tpl-card b{color:#383d35}.tpl-card span{color:#747970}.btn{background:#fff;color:#444941;border-color:var(--line)}.btn:hover{background:#f5f4f0;color:#272b24}.btn.orange{background:var(--orange);color:#fff;border-color:var(--orange)}.phrase{background:#f4f4f0;color:#54584f;border-color:var(--line)}.align-row button{background:#fff;color:#4d524a;border-color:var(--line)}.align-row button.active{background:#f8eee9;color:var(--orange);border-color:#d1b2a4}.help{background:#f7f3ed;border-color:#e7ddd2;color:#655b50}.help b{color:var(--orange)}.center{background:#f7f7f5;padding:14px 18px 20px}.pill{background:#fff;border-color:var(--line);color:#656a62}.toolstrip{background:#fff;border-color:var(--line);box-shadow:0 3px 10px #1d211a08}.drawTool{background:#fff;color:#4c5149;border-color:var(--line)}.drawTool:hover{background:#f4f3ef;color:#292d26}.drawTool.active{background:var(--orange);border-color:var(--orange);color:#fff}.drawControl{color:#5e635a}.drawControl input[type=range]{accent-color:var(--orange)}#canvasWrap{background-color:#f2f2ee;background-image:linear-gradient(45deg,#e6e7e1 25%,transparent 25%),linear-gradient(-45deg,#e6e7e1 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e6e7e1 75%),linear-gradient(-45deg,transparent 75%,#e6e7e1 75%);border-color:var(--line);box-shadow:0 8px 24px #1c201a12}.layer-item{background:#fff;border-color:var(--line);color:#444940}.layer-item.selected{background:#f8eee9;border-color:#d1b2a4;color:#8d442e}.layer-item button{background:#f4f4f0;color:#4b5048}.layer-item button:hover{background:var(--orange);color:#fff}.empty-box{background:#fafaf8;border-color:var(--line);color:#6b7068}.empty-box b{color:var(--orange)}footer{background:#fff;border-top-color:var(--line);color:#777c73}::-webkit-scrollbar-thumb{background:#c8cbc3}::-webkit-scrollbar-track{background:#f4f4f1}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-badge">Aa</div>
+    <div>
+      <h1>TypeStudio <span>INDIA PRO</span></h1>
+      <p>EXPERIMENTAL INDIAN TYPE LAB • BRUTALIST • VINTAGE • PRINT-READY</p>
+    </div>
+  </div>
+  <button class="hbtn" id="undoBtn" title="Undo (Ctrl+Z)">↩ Undo</button>
+  <button class="hbtn" id="redoBtn" title="Redo (Ctrl+Y)">↪ Redo</button>
+  <button class="hbtn" id="saveJsonBtn">💾 Save Project</button>
+  <button class="hbtn" id="openJsonBtn">📂 Open</button>
+  <button class="hbtn" id="exportSvgBtn">Export editable SVG</button>
+  <button class="hbtn" id="exportJpgBtn">Export JPG</button>
+  <button class="hbtn" id="printPosterBtn">Print / Save PDF</button>
+  <button class="hbtn primary" id="exportPngBtn">⬇ Download PNG</button>
+</header>
+
+<main>
+  <!-- LEFT -->
+  <aside class="left">
+    <h2>🎨 1. Template Chuno</h2>
+    <div id="templateList"></div>
+
+    <h2>🖼️ 2. Background</h2>
+    <label class="lbl">Background Colour</label>
+    <div class="row">
+      <input type="color" id="bgColor" value="#FAF3E3">
+      <input type="text" id="bgColorText" value="#FAF3E3">
+    </div>
+    <div class="swatches" id="bgSwatches"></div>
+
+    <label class="lbl">Gradient Style (colour par click karo)</label>
+    <div class="row" id="gradientRow">
+      <button class="grad-btn" data-from="#14213D" data-to="#E85D04" style="background:linear-gradient(135deg,#14213D,#E85D04)" title="Navy → Orange"></button>
+      <button class="grad-btn" data-from="#FF6B1A" data-to="#FFB703" style="background:linear-gradient(135deg,#FF6B1A,#FFB703)" title="Orange → Gold"></button>
+      <button class="grad-btn" data-from="#0F766E" data-to="#F2C94C" style="background:linear-gradient(135deg,#0F766E,#F2C94C)" title="Teal → Mustard"></button>
+      <button class="grad-btn" data-from="#7C2D12" data-to="#EC4899" style="background:linear-gradient(135deg,#7C2D12,#EC4899)" title="Maroon → Pink"></button>
+    </div>
+
+    <label class="lbl">Pattern / Design</label>
+    <select id="patternSelect">
+      <option value="none">Koi pattern nahi</option>
+      <option value="dots">Dots •••</option>
+      <option value="grid">Grid lines</option>
+      <option value="frame">Frame Border ▢</option>
+      <option value="stripes">Diagonal Stripes</option>
+    </select>
+    <label class="lbl">Pattern Colour</label>
+    <input type="color" id="patternColor" value="#14213D">
+    <label class="lbl">Print Texture / Ink Finish</label>
+    <select id="textureSelect">
+      <option value="none">Clean digital</option>
+      <option value="paper">Handmade paper grain</option>
+      <option value="grain">Analog film grain</option>
+      <option value="halftone">Screen-print halftone</option>
+      <option value="risograph">Risograph ink texture</option>
+      <option value="fibers">Vintage fiber + speckles</option>
+    </select>
+    <label class="lbl">Texture intensity <span class="val" id="textureAmountVal">32%</span></label>
+    <input type="range" id="textureAmount" min="0" max="80" value="32">
+
+    <h2>➕ 3. Design Elements</h2>
+    <div class="btn-row">
+      <button class="btn" id="addTextBtn">Aa Text</button>
+      <button class="btn" id="addHindiBtn">अ Hindi Text</button>
+      <button class="btn" id="addCircleBtn">● Circle</button>
+      <button class="btn" id="addRectBtn">■ Rectangle</button>
+      <button class="btn" id="addRingBtn">○ Ring</button>
+      <button class="btn" id="addLineBtn">— Line</button>
+      <button class="btn" id="addStarBtn">✦ Starburst</button>
+      <button class="btn" id="addFlowerBtn">✿ Flower</button>
+      <button class="btn" id="addArchBtn">⌂ Arch frame</button>
+      <button class="btn" id="addImageBtn">▧ Place image</button>
+    </div>
+    <input type="file" id="imageFile" accept="image/*" class="hidden">
+
+    <label class="lbl">Hindi Phrases — click karke add karo</label>
+    <div class="phrase-wrap" id="phraseWrap"></div>
+
+    <h2>📐 Poster Size</h2>
+    <select id="sizeSelect">
+      <option value="1080x1350">Instagram Portrait (1080×1350) — Best</option>
+      <option value="1080x1080">Square Post (1080×1080)</option>
+      <option value="1080x1920">Story / Reel Cover (1080×1920)</option>
+      <option value="1920x1080">Landscape (1920×1080)</option>
+      <option value="2480x3508">A4 Print Portrait (300 DPI)</option>
+      <option value="3508x2480">A4 Print Landscape (300 DPI)</option>
+      <option value="3508x4961">A3 Print Portrait (300 DPI)</option>
+    </select>
+
+    <div class="help">
+      <b>PRO workflow</b><br>
+      1️⃣ Brutalist, sign-paint, wedding, cinema, risograph ya streetwear art direction chuno.<br>
+      2️⃣ Hindi / Latin type, outline, gradient fill aur hard/soft shadow ko right panel se shape karo.<br>
+      3️⃣ Pen, pencil ya marker se hand-lettering draw karo; <b>Edit nodes</b> mein points ko reshape, scale, rotate aur move karo.<br>
+      4️⃣ Photo place karo, print texture lagao aur SVG/PNG/PDF export karo. A4/A3 ke liye 300 DPI chuno.<br><br>
+      Print sizes: <b>A4 / A3 at 300 DPI</b> • ⌨️ <b>Delete</b> = remove • <b>Ctrl+Z</b> = undo • <b>Ctrl+D</b> = duplicate
+    </div>
+  </aside>
+
+  <!-- CENTER -->
+  <section class="center" id="posterStage">
+    <div class="toolbar">
+      <span class="pill">🖱️ Drag to compose · layer stack right side · Ctrl+D duplicate</span>
+      <span class="pill" id="selectedInfo">Koi layer select nahi hai</span>
+      <span class="pill" id="sizeInfo">1080 × 1350 px</span>
+      <button class="pill" id="zoomFit">Fit canvas</button><button class="pill" id="zoomOut">−</button><span class="pill" id="zoomValue">Fit</span><button class="pill" id="zoomIn">+</button>
+      <button class="pill" id="alignCenterX">↔ Center X</button><button class="pill" id="alignCenterY">↕ Center Y</button>
+      <button class="pill" id="gridToggle">▦ Grid off</button><label class="pill" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="snapToggle"> Snap to grid</label>
+    </div>
+    <div class="toolstrip" role="toolbar" aria-label="Poster drawing tools">
+      <button class="drawTool active" data-tool="select" title="Select and move layers">↖ Select</button>
+      <button class="drawTool" data-tool="pen" title="Smooth ink pen stroke">✒ Ink pen</button>
+      <button class="drawTool" data-tool="pencil" title="Soft pencil stroke">✎ Pencil</button>
+      <button class="drawTool" data-tool="marker" title="Broad translucent marker">▰ Marker</button>
+      <button class="drawTool" data-tool="nodes" title="Drag individual vector nodes">⌘ Edit nodes</button>
+      <button class="drawTool" data-tool="eraser" title="Remove a drawn stroke">⌫ Eraser</button>
+      <label class="drawControl">Ink <input type="color" id="drawColor" value="#14213D"></label>
+      <label class="drawControl">Width <input type="range" id="drawWidth" min="1" max="120" value="7"><span id="drawWidthVal">7 px</span></label>
+    </div>
+    <div id="canvasWrap">
+      <canvas id="posterCanvas" width="1080" height="1350"></canvas>
+    </div>
+    <p class="hint">Hand-letter with Ink Pen / Pencil / Marker, then switch to Edit Nodes to reshape anchors; Select mode moves layers. Vector strokes stay editable in project/SVG exports. ✅</p>
+  </section>
+
+  <!-- RIGHT -->
+  <aside class="right">
+    <h2>✏️ Edit Karo</h2>
+
+    <div id="noSelection" class="empty-box">
+      👈 Poster par kisi <b>text ya shape</b> par click karo,<br>phir yahan uski likhai, font, size aur colour badlega.
+    </div>
+
+    <!-- TEXT PROPS -->
+    <div id="textProps" class="hidden">
+      <label class="lbl">Text (jo likhna hai)</label>
+      <textarea id="textContent" rows="2"></textarea>
+
+      <label class="lbl">Font Style</label>
+      <select id="fontFamily">
+        <option value="'Archivo Black',sans-serif">Archivo Black — Heavy Poster</option>
+        <option value="'Anton',sans-serif">Anton — Condensed Display</option>
+        <option value="'Abril Fatface',serif">Abril Fatface — Editorial</option>
+        <option value="'Oswald',sans-serif">Oswald — Tall Condensed</option>
+        <option value="'Yatra One',cursive">Yatra One — Indian Display</option>
+        <option value="'Hind',sans-serif">Hind — Devanagari Sans</option>
+        <option value="'Mukta',sans-serif">Mukta — Hindi / Devanagari</option>
+        <option value="'DM Mono',monospace">DM Mono — Label / Metadata</option>
+        <option value="'Montserrat',sans-serif">Montserrat — Modern</option>
+        <option value="'Poppins',sans-serif">Poppins — Clean</option>
+        <option value="'Bebas Neue',sans-serif">Bebas Neue — Lamba/Bada</option>
+        <option value="'Playfair Display',serif">Playfair — Shaandar Serif</option>
+        <option value="'Noto Sans Devanagari',sans-serif">Noto Devanagari — Hindi Bold</option>
+        <option value="'Tiro Devanagari Hindi',serif">Tiro Devanagari — Hindi Serif</option>
+        <option value="Georgia,serif">Georgia</option>
+        <option value="Impact,sans-serif">Impact</option>
+        <option value="Arial,sans-serif">Arial</option>
+        <option value="'Courier New',monospace">Courier</option>
+      </select>
+
+      <label class="lbl">Motaai (Weight)</label>
+      <select id="fontWeight">
+        <option value="400">Normal</option>
+        <option value="600">Semi Bold</option>
+        <option value="700">Bold</option>
+        <option value="800" selected>Extra Bold</option>
+        <option value="900">Black (Sabse Mota)</option>
+      </select>
+
+      <label class="lbl">Size <span class="val" id="fontSizeVal"></span></label>
+      <input type="range" id="fontSize" min="18" max="320" value="90">
+
+      <label class="lbl">Text Colour</label>
+      <div class="row">
+        <input type="color" id="textColor" value="#14213D">
+        <input type="text" id="textColorText" value="#14213D">
+      </div>
+      <div class="swatches" id="textSwatches"></div>
+      <label class="lbl">Type Fill</label>
+      <select id="textFillMode"><option value="solid">Solid ink</option><option value="gradient">Two-colour gradient</option></select>
+      <div class="row" style="margin-top:7px"><span style="font-size:12px;font-weight:700">Gradient end</span><input type="color" id="textColor2" value="#FFB703"></div>
+
+      <label class="lbl">Alignment</label>
+      <div class="align-row" id="alignRow">
+        <button data-align="left" title="Left">⬅</button>
+        <button data-align="center" title="Center" class="active">⬆⬇ Center</button>
+        <button data-align="right" title="Right">➡</button>
+      </div>
+
+      <label class="lbl">Letters Ke Beech Gap <span class="val" id="spacingVal"></span></label>
+      <input type="range" id="letterSpacing" min="-4" max="40" value="0">
+
+      <label class="lbl">Line Height <span class="val" id="lineHeightVal"></span></label>
+      <input type="range" id="lineHeight" min="80" max="220" value="105">
+
+      <label class="lbl">Ghumaao (Rotation) <span class="val" id="rotationVal"></span></label>
+      <input type="range" id="rotation" min="-90" max="90" value="0">
+    </div>
+
+    <!-- SHAPE PROPS -->
+    <div id="shapeProps" class="hidden">
+      <label class="lbl">Shape Colour</label>
+      <div class="row">
+        <input type="color" id="shapeColor" value="#E85D04">
+        <input type="text" id="shapeColorText" value="#E85D04">
+      </div>
+      <div class="swatches" id="shapeSwatches"></div>
+      <label class="lbl">Chaudai (Width) <span class="val" id="shapeWVal"></span></label>
+      <input type="range" id="shapeW" min="10" max="900" value="160">
+      <label class="lbl">Unchai (Height) <span class="val" id="shapeHVal"></span></label>
+      <input type="range" id="shapeH" min="6" max="900" value="160">
+      <label class="lbl">Ghumaao <span class="val" id="shapeRotationVal"></span></label>
+      <input type="range" id="shapeRotation" min="-90" max="90" value="0">
+    </div>
+
+    <div id="pathProps" class="hidden">
+      <label class="lbl">Stroke / ink colour</label><input type="color" id="pathColor" value="#14213D">
+      <label class="lbl">Stroke width <span class="val" id="pathWidthVal"></span></label><input type="range" id="pathWidth" min="1" max="160" value="7">
+      <label class="lbl">Smoothness <span class="val" id="pathSmoothVal">60%</span></label><input type="range" id="pathSmooth" min="0" max="100" value="60">
+      <label class="lbl">Path width <span class="val" id="pathWVal"></span></label><input type="range" id="pathW" min="10" max="1080" value="200">
+      <label class="lbl">Path height <span class="val" id="pathHVal"></span></label><input type="range" id="pathH" min="10" max="1350" value="200">
+      <label class="lbl">Path rotation <span class="val" id="pathRotationVal"></span></label><input type="range" id="pathRotation" min="-180" max="180" value="0">
+      <p class="small">Use <b>Edit nodes</b> tool, then drag individual anchor points for manual vector shaping.</p>
+    </div>
+
+    <div id="imageProps" class="hidden">
+      <label class="lbl">Image fit</label>
+      <select id="imageFit"><option value="cover">Fill frame / crop</option><option value="contain">Fit full image</option></select>
+      <label class="lbl">Image width <span class="val" id="imageWVal"></span></label><input type="range" id="imageW" min="40" max="1080" value="800">
+      <label class="lbl">Image height <span class="val" id="imageHVal"></span></label><input type="range" id="imageH" min="40" max="1350" value="600">
+      <label class="lbl">Brightness <span class="val" id="imageBrightnessVal"></span></label><input type="range" id="imageBrightness" min="30" max="180" value="100">
+      <label class="lbl">Saturation <span class="val" id="imageSaturationVal"></span></label><input type="range" id="imageSaturation" min="0" max="200" value="100">
+      <label class="lbl">Image rotation <span class="val" id="imageRotationVal"></span></label><input type="range" id="imageRotation" min="-180" max="180" value="0">
+    </div>
+
+    <!-- COMMON -->
+    <div id="commonProps" class="hidden">
+      <label class="lbl">Halka / Gehara (Opacity) <span class="val" id="opacityVal"></span></label>
+      <input type="range" id="opacity" min="10" max="100" value="100">
+      <details style="margin:12px 0;border:1px solid #D8CDB2;border-radius:9px;padding:10px;background:#fff"><summary style="cursor:pointer;font-size:12px;font-weight:800;color:#14213D">✨ Pro effects: outline + shadow</summary>
+        <label class="lbl">Outline colour / मोटी किनारी</label><div class="row"><input type="color" id="strokeColor" value="#F2C94C"><input type="range" id="strokeWidth" min="0" max="48" value="0"><span class="val" id="strokeWidthVal">0px</span></div>
+        <label class="lbl">Shadow colour / drop shadow</label><input type="color" id="shadowColor" value="#17120F">
+        <label class="lbl">Shadow blur <span class="val" id="shadowBlurVal">0px</span></label><input type="range" id="shadowBlur" min="0" max="80" value="0">
+        <div class="row"><label class="lbl">Shadow X <input type="range" id="shadowX" min="-60" max="60" value="8"></label><label class="lbl">Shadow Y <input type="range" id="shadowY" min="-60" max="60" value="14"></label></div>
+      </details>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn" id="dupBtn">⧉ Duplicate</button>
+        <button class="btn" id="delBtn" style="border-color:#DC2626;color:#DC2626">🗑 Delete</button>
+      </div>
+    </div>
+
+    <h2>🧱 Layers (Upar-Neeche)</h2>
+    <p class="small" style="margin-bottom:10px">Upar wala layer sabse aage dikhega. ↑ se aage lao, ↓ se peeche bhejo.</p>
+    <div id="layersList"></div>
+
+    <h2>💾 Project</h2>
+    <button class="btn orange" id="saveJsonBtn2">Save Project File</button>
+    <button class="btn" id="resetBtn">↺ Wapas Shuruaat (Reset)</button>
+    <p class="small">Save kiya project dobara <b>Open</b> karke edit kar sakte ho. Browser mein kaam auto-save hota rehta hai.</p>
+  </aside>
+</main>
+
+<footer>TypeStudio India PRO • Experimental Devanagari + Latin typography • Canvas print lab • Indian creators ke liye</footer>
+<input type="file" id="importFile" accept=".json,application/json" class="hidden">
+
+<script>
+"use strict";
+const canvas = document.getElementById('posterCanvas');
+const ctx = canvas.getContext('2d');
+
+const PALETTE = ['#14213D','#E85D04','#FFB703','#0F766E','#EC4899','#7C2D12','#FAF3E3','#FFFFFF','#111827','#DC2626','#16A34A','#2563EB','#F2C94C','#FFF1D6'];
+const PHRASES = ['कला','भारत','नमस्ते','चाय','दिवाली','बिक्री','शुभ विवाह','डिज़ाइन स्टूडियो','MADE IN INDIA','SALE','OPENING SOON'];
+
+let uidCounter = 1;
+const uid = () => 'L' + (Date.now().toString(36)) + (uidCounter++);
+function textLayer(text,x,y,size,color,extra={}){
+  return Object.assign({id:uid(),type:'text',text,x,y,fontFamily:"'Archivo Black',sans-serif",fontSize:size,fontWeight:800,color,align:'center',letterSpacing:0,lineHeight:1.05,rotation:0,opacity:1,strokeColor:'#F2C94C',strokeWidth:0,shadowColor:'#17120F',shadowBlur:0,shadowX:0,shadowY:0,fillMode:'solid',color2:'#FFB703',visible:true},extra);
+}
+function shapeLayer(shape,x,y,w,h,color,extra={}){
+  return Object.assign({id:uid(),type:'shape',shape,x,y,w,h,color,rotation:0,opacity:1,strokeColor:'#F2C94C',strokeWidth:0,shadowColor:'#17120F',shadowBlur:0,shadowX:0,shadowY:0,visible:true},extra);
+}
+function imageLayer(src,x,y,w,h,extra={}){
+  return Object.assign({id:uid(),type:'image',src,x,y,w,h,fit:'cover',brightness:100,saturation:100,rotation:0,opacity:1,visible:true},extra);
+}
+function pathLayer(tool,x,y,color,width,extra={}){
+  return Object.assign({id:uid(),type:'path',tool,points:[{x:0,y:0,p:.5}],x,y,w:1,h:1,color,strokeWidth:width,opacity:tool==='marker'?.28:tool==='pencil'?.62:1,smoothness:60,rotation:0,visible:true},extra);
+}
+
+/* ---------- TEMPLATES (tumhare 3 posters + 2 extra) ---------- */
+function templateBold(){
+  return {bgType:'solid',bgColor:'#F2E8D2',bgFrom:'#F2E8D2',bgTo:'#FFF6E4',pattern:'none',patternColor:'#121212',texture:'paper',textureAmount:34,layers:[
+    shapeLayer('rect',795,330,700,760,'#F04A0B'),
+    shapeLayer('circle',115,1235,430,430,'#173C91'),
+    shapeLayer('rect',540,132,900,9,'#171512'),
+    textLayer('INDIAN\nTYPOGRAPHY\nDESIGN STUDIO',156,64,34,'#171512',{fontFamily:"'DM Mono',monospace",fontWeight:500,align:'left',lineHeight:1.02}),
+    textLayer('STUDIO\nLAUNCH',928,68,30,'#171512',{fontFamily:"'DM Mono',monospace",fontWeight:500,align:'left',lineHeight:1.02}),
+    textLayer('TYPE',535,408,390,'#111111',{fontFamily:"'Anton',sans-serif",fontWeight:900,letterSpacing:-14}),
+    textLayer('अक्षर',530,760,220,'#183C91',{fontFamily:"'Yatra One',cursive",fontWeight:800,strokeColor:'#F2E8D2',strokeWidth:8,shadowColor:'#111111',shadowBlur:0,shadowX:8,shadowY:10}),
+    textLayer('INDIA',530,1115,260,'#111111',{fontFamily:"'Anton',sans-serif",fontWeight:900,letterSpacing:-8}),
+    textLayer('A TYPE\nSTUDIO\nFROM INDIA',88,990,25,'#171512',{fontFamily:"'DM Mono',monospace",fontWeight:500,align:'left',lineHeight:1.18}),
+    textLayer('INDIAN\nSCRIPTS +\nEXPERIMENTAL\nTYPE +\nMULTILINGUAL\nDESIGN',978,740,22,'#171512',{fontFamily:"'DM Mono',monospace",fontWeight:500,align:'left',lineHeight:1.5}),
+    shapeLayer('burst',980,1270,150,150,'#F04A0B'),
+    textLayer('01  /  INDIAN TYPE STUDY',540,1302,18,'#171512',{fontFamily:"'DM Mono',monospace",fontWeight:500,letterSpacing:4}),
+  ]};
+}
+function templateMinimal(){
+  return {bgType:'solid',bgColor:'#F7F3EC',bgFrom:'#F7F3EC',bgTo:'#FFFFFF',pattern:'none',patternColor:'#111827',layers:[
+    shapeLayer('circle',880,180,54,54,'#DC2626'),
+    textLayer('TYPOGRAPHY',540,520,118,'#111827',{fontFamily:"'Montserrat',sans-serif",fontWeight:900,letterSpacing:2}),
+    textLayer('DESIGN STUDIO',540,650,62,'#111827',{fontFamily:"'Montserrat',sans-serif",fontWeight:400,letterSpacing:22}),
+    shapeLayer('rect',490,730,100,6,'#111827'),
+    textLayer('भारत  •  कला  •  DESIGN',540,810,40,'#6B7280',{fontFamily:"'Noto Sans Devanagari',sans-serif",fontWeight:400,letterSpacing:3}),
+    textLayer('Est. 2026 — Chhindwara, India',540,1150,32,'#9CA3AF',{fontFamily:"'Poppins',sans-serif",fontWeight:400,letterSpacing:2}),
+  ]};
+}
+function templateVintage(){
+  return {bgType:'solid',bgColor:'#12564F',bgFrom:'#12564F',bgTo:'#173F3A',pattern:'none',patternColor:'#D7AA4D',texture:'fibers',textureAmount:42,layers:[
+    shapeLayer('rect',540,675,944,1200,'#F1D9A5'),
+    shapeLayer('frame',540,675,1012,1282,'#D9A63E',{strokeWidth:18}),
+    shapeLayer('frame',540,675,960,1228,'#155850',{strokeWidth:8}),
+    shapeLayer('arch',540,690,820,1130,'#D9A63E',{strokeWidth:12}),
+    shapeLayer('flower',150,153,94,94,'#E65868'),shapeLayer('flower',930,153,94,94,'#E65868'),
+    shapeLayer('flower',150,1190,94,94,'#E65868'),shapeLayer('flower',930,1190,94,94,'#E65868'),
+    shapeLayer('diamond',540,155,40,40,'#F1D9A5'),shapeLayer('diamond',540,1194,42,42,'#D9A63E'),
+    textLayer('शुभ • स्वागत',540,315,112,'#D83D62',{fontFamily:"'Yatra One',cursive",fontWeight:800,strokeColor:'#E5B84D',strokeWidth:7,shadowColor:'#174A43',shadowBlur:0,shadowX:7,shadowY:12}),
+    textLayer('DESIGN',540,530,174,'#D9A63E',{fontFamily:"'Abril Fatface',serif",fontWeight:400,strokeColor:'#14534B',strokeWidth:7,shadowColor:'#174A43',shadowBlur:0,shadowX:8,shadowY:14}),
+    textLayer('STUDIO',540,725,150,'#D83D62',{fontFamily:"'Cormorant Garamond',serif",fontWeight:700,strokeColor:'#F6E2B7',strokeWidth:3,shadowColor:'#174A43',shadowBlur:0,shadowX:7,shadowY:12}),
+    shapeLayer('line',540,838,410,8,'#D9A63E'),
+    textLayer('HAND-PAINTED TYPE  •  EST. 2026',540,912,28,'#14534B',{fontFamily:"'DM Mono',monospace",fontWeight:500,letterSpacing:3}),
+    textLayer('चिंदवाड़ा  •  भारत',540,1045,48,'#D9A63E',{fontFamily:"'Yatra One',cursive",fontWeight:400}),
+    shapeLayer('lotus',540,1135,170,85,'#D83D62',{strokeColor:'#D9A63E',strokeWidth:5}),
+  ]};
+}
+function templateDiwali(){
+  return {bgType:'gradient',bgColor:'#14213D',bgFrom:'#14213D',bgTo:'#7C2D12',pattern:'dots',patternColor:'#FFB703',layers:[
+    textLayer('✦ दिवाली ✦',540,360,140,'#FFB703',{fontFamily:"'Noto Sans Devanagari',sans-serif",fontWeight:800}),
+    textLayer('SALE',540,600,220,'#FFFFFF',{letterSpacing:8}),
+    textLayer('UP TO 50% OFF',540,790,64,'#FFB703',{fontFamily:"'Montserrat',sans-serif",letterSpacing:6}),
+    shapeLayer('rect',340,900,400,10,'#FFB703'),
+    textLayer('Typography Poster • Sirf Aaj Ke Liye!',540,990,38,'#FFFFFF',{fontFamily:"'Noto Sans Devanagari',sans-serif",fontWeight:400}),
+  ]};
+}
+function templateChai(){
+  return {bgType:'solid',bgColor:'#0F766E',bgFrom:'#0F766E',bgTo:'#115E59',pattern:'frame',patternColor:'#FAF3E3',texture:'paper',textureAmount:22,layers:[
+    shapeLayer('circle',540,850,250,250,'#F2C94C'),shapeLayer('ring',540,850,280,280,'#FAF3E3',{strokeWidth:10}),
+    textLayer('☕ गरम चाय',540,350,145,'#FAF3E3',{fontFamily:"'Yatra One',cursive",fontWeight:800,strokeColor:'#073F3B',strokeWidth:3,shadowColor:'#073F3B',shadowBlur:0,shadowX:8,shadowY:10}),
+    textLayer('CHAI',540,590,188,'#F2C94C',{fontFamily:"'Anton',sans-serif",letterSpacing:7,strokeColor:'#073F3B',strokeWidth:7,shadowColor:'#073F3B',shadowBlur:0,shadowX:9,shadowY:12}),
+    textLayer('SHOP',540,720,118,'#FAF3E3',{fontFamily:"'Archivo Black',sans-serif",letterSpacing:8}),
+    textLayer('₹10',540,850,100,'#0F514B',{fontFamily:"'Montserrat',sans-serif",fontWeight:900}),
+    textLayer('SUBAH 6 BAJE SE  •  FRESH CHAI',540,1080,32,'#FAF3E3',{fontFamily:"'DM Mono',monospace",fontWeight:500,letterSpacing:2}),
+    textLayer('KADAK • ADRAK • APNA SWAAD',540,1180,24,'#F2C94C',{fontFamily:"'DM Mono',monospace",fontWeight:500,letterSpacing:3}),
+  ]};
+}
+function templateWedding(){
+  return {bgType:'solid',bgColor:'#431329',bgFrom:'#431329',bgTo:'#210B1D',pattern:'none',patternColor:'#E5BD68',texture:'fibers',textureAmount:24,layers:[
+    shapeLayer('rect',540,675,930,1190,'#F4E6C7'),shapeLayer('frame',540,675,1014,1286,'#D5A94F',{strokeWidth:18}),shapeLayer('frame',540,675,950,1220,'#672342',{strokeWidth:7}),shapeLayer('arch',540,665,800,1080,'#D5A94F',{strokeWidth:12}),
+    shapeLayer('flower',145,160,80,80,'#9F3553'),shapeLayer('flower',935,160,80,80,'#9F3553'),shapeLayer('flower',145,1190,80,80,'#9F3553'),shapeLayer('flower',935,1190,80,80,'#9F3553'),
+    textLayer('शुभ विवाह',540,325,100,'#9F3553',{fontFamily:"'Yatra One',cursive",strokeColor:'#D9B258',strokeWidth:5}),
+    textLayer('THE WEDDING',540,495,62,'#7E2C46',{fontFamily:"'DM Mono',monospace",fontWeight:500,letterSpacing:8}),
+    textLayer('आरव  ×  सिया',540,690,100,'#4B6651',{fontFamily:"'Yatra One',cursive",strokeColor:'#EEDCB4',strokeWidth:2,shadowColor:'#6D2C43',shadowBlur:0,shadowX:4,shadowY:8}),
+    shapeLayer('diamond',540,820,38,38,'#D5A94F'),shapeLayer('line',540,865,360,4,'#D5A94F'),
+    textLayer('14  •  02  •  2027',540,965,52,'#9F3553',{fontFamily:"'Cormorant Garamond',serif",fontWeight:700,letterSpacing:5}),
+    textLayer('WITH LOVE & BLESSINGS',540,1070,24,'#4B6651',{fontFamily:"'DM Mono',monospace",letterSpacing:4}),
+    textLayer('CHHINDWARA  •  MADHYA PRADESH',540,1172,20,'#7E2C46',{fontFamily:"'DM Mono',monospace",letterSpacing:2}),
+  ]};
+}
+function templateCinema(){
+  return {bgType:'solid',bgColor:'#17151C',bgFrom:'#17151C',bgTo:'#4A141F',pattern:'none',patternColor:'#F6C943',texture:'grain',textureAmount:28,layers:[
+    shapeLayer('burst',540,640,910,910,'#E72E26'),shapeLayer('burst',540,640,760,760,'#F9C53D'),
+    shapeLayer('rect',540,126,950,14,'#F9C53D'),shapeLayer('rect',540,1160,950,10,'#F9C53D'),
+    textLayer('एक नई कहानी',540,270,70,'#FFF4D4',{fontFamily:"'Yatra One',cursive",strokeColor:'#4A141F',strokeWidth:4,shadowColor:'#0A090C',shadowBlur:0,shadowX:8,shadowY:10}),
+    textLayer('DESI',540,500,190,'#FDF1D2',{fontFamily:"'Anton',sans-serif",letterSpacing:6,strokeColor:'#A91B20',strokeWidth:14,shadowColor:'#17151C',shadowBlur:0,shadowX:12,shadowY:18}),
+    textLayer('BLOCKBUSTER',540,690,96,'#17151C',{fontFamily:"'Archivo Black',sans-serif",letterSpacing:2,strokeColor:'#FDF1D2',strokeWidth:4,shadowColor:'#A91B20',shadowBlur:0,shadowX:8,shadowY:10}),
+    textLayer('ACTION  •  DRAMA  •  MASALA',540,845,32,'#17151C',{fontFamily:"'DM Mono',monospace",fontWeight:500,letterSpacing:3}),
+    textLayer('COMING SOON  /  2026',540,1075,34,'#F9C53D',{fontFamily:"'DM Mono',monospace",fontWeight:500,letterSpacing:5}),
+    shapeLayer('star',110,1050,82,82,'#F9C53D'),shapeLayer('star',970,270,72,72,'#F9C53D'),
+  ]};
+}
+function templateRiso(){
+  return {bgType:'solid',bgColor:'#F7EBCB',bgFrom:'#F7EBCB',bgTo:'#F0DBAB',pattern:'none',patternColor:'#173A7A',texture:'risograph',textureAmount:42,layers:[
+    shapeLayer('circle',170,240,400,400,'#EF4D38',{opacity:.92}),shapeLayer('circle',900,1060,460,460,'#1F4D9A',{opacity:.9}),
+    shapeLayer('rect',690,520,720,250,'#F1B923',{rotation:-8,opacity:.92}),
+    textLayer(' अक्षर / AKSHAR ',540,180,34,'#173A7A',{fontFamily:"'DM Mono',monospace",letterSpacing:5}),
+    textLayer('PRINT',540,470,250,'#173A7A',{fontFamily:"'Anton',sans-serif",letterSpacing:4,strokeColor:'#F7EBCB',strokeWidth:3}),
+    textLayer('IS ALIVE',540,685,150,'#EF4D38',{fontFamily:"'Archivo Black',sans-serif",letterSpacing:0,strokeColor:'#F7EBCB',strokeWidth:4,shadowColor:'#173A7A',shadowBlur:0,shadowX:10,shadowY:12}),
+    textLayer('देवनागरी  •  INK  •  CULTURE',540,905,38,'#173A7A',{fontFamily:"'Mukta',sans-serif",fontWeight:800,letterSpacing:2}),
+    textLayer('TWO INKS / ONE LOUD IDEA / INDIA',540,1190,22,'#173A7A',{fontFamily:"'DM Mono',monospace",letterSpacing:3}),
+  ]};
+}
+function templateStreet(){
+  return {bgType:'solid',bgColor:'#131A17',bgFrom:'#131A17',bgTo:'#212921',pattern:'stripes',patternColor:'#D7FF38',texture:'grain',textureAmount:18,layers:[
+    shapeLayer('rect',135,675,180,1350,'#D7FF38',{rotation:0}),shapeLayer('burst',830,300,400,400,'#F04E36'),
+    textLayer('CITY / CULTURE / TYPE',540,150,30,'#D7FF38',{fontFamily:"'DM Mono',monospace",letterSpacing:5}),
+    textLayer('BOLD',540,430,250,'#F1F0E7',{fontFamily:"'Anton',sans-serif",letterSpacing:4,rotation:-7,strokeColor:'#131A17',strokeWidth:7,shadowColor:'#D7FF38',shadowBlur:0,shadowX:14,shadowY:18}),
+    textLayer('BY NATURE',570,650,120,'#D7FF38',{fontFamily:"'Archivo Black',sans-serif",letterSpacing:0,rotation:-7}),
+    textLayer('अपना रास्ता\nखुद बनाओ',540,900,72,'#F1F0E7',{fontFamily:"'Mukta',sans-serif",fontWeight:800,rotation:-5,lineHeight:1.05,strokeColor:'#131A17',strokeWidth:2}),
+    textLayer('LIMITED DROP  —  026',540,1190,28,'#D7FF38',{fontFamily:"'DM Mono',monospace",letterSpacing:4}),
+    shapeLayer('star',950,1000,115,115,'#F04E36'),
+  ]};
+}
+const TEMPLATES = [
+  {id:'bold', name:'Brutalist India', desc:'Oversized type • Hindi + Latin • paper grain', icon:'TYPE', iconColor:'#E85D04', make:templateBold},
+  {id:'vintage', name:'Bazaar Signpaint', desc:'Ornate Indian hand-painted lettering', icon:'शुभ', iconColor:'#0F766E', make:templateVintage},
+  {id:'wedding', name:'Royal Wedding', desc:'Indian invitation • arch • metallic palette', icon:'विवाह', iconColor:'#9F3553', make:templateWedding},
+  {id:'cinema', name:'Desi Cinema', desc:'Blockbuster title • comic burst • deep shadow', icon:'FILM', iconColor:'#E72E26', make:templateCinema},
+  {id:'riso', name:'Indie Risograph', desc:'Two-ink print • halftone • offset layers', icon:'RISO', iconColor:'#173A7A', make:templateRiso},
+  {id:'street', name:'Streetwear Drop', desc:'Angled display type • acid color • grain', icon:'DROP', iconColor:'#91B21C', make:templateStreet},
+  {id:'minimal', name:'Modern Editorial', desc:'Premium negative space • refined type', icon:'Aa', iconColor:'#14213D', make:templateMinimal},
+  {id:'diwali', name:'Diwali / Festival', desc:'Festival sale • warm light • celebratory type', icon:'दीप', iconColor:'#B45309', make:templateDiwali},
+  {id:'chai', name:'Chai Bazaar', desc:'Local café / dukaan • hand-painted menu', icon:'चाय', iconColor:'#0F766E', make:templateChai},
+];
+
+/* ---------- STATE ---------- */
+let state = templateBold();
+let activeTemplate = 'bold';
+let selectedId = null;
+let exporting = false;
+let gridEnabled=false,snapEnabled=false;
+let activeTool='select',drawColor='#14213D',drawWidth=7,activeStroke=null,nodeDrag=null,zoomLevel=1,zoomFitMode=true;
+let history = [], historyIdx = -1;
+let pushTimer = null;
+
+const $ = id => document.getElementById(id);
+const selectedLayer = () => state.layers.find(l=>l.id===selectedId);
+
+function snapshot(){
+  try{ localStorage.setItem('typestudio-project-pro-v3', JSON.stringify({state,activeTemplate})); }catch(e){}
+}
+function pushHistory(immediate){
+  clearTimeout(pushTimer);
+  const doPush = () => {
+    const snap = JSON.stringify({state,activeTemplate,selectedId});
+    if(history[historyIdx]===snap) return;
+    history = history.slice(0,historyIdx+1);
+    history.push(snap);
+    if(history.length>60) history.shift();
+    historyIdx = history.length-1;
+    updateUndoButtons(); snapshot();
+  };
+  if(immediate) doPush(); else pushTimer = setTimeout(doPush,350);
+}
+function restoreHistory(idx){
+  const data = JSON.parse(history[idx]);
+  state = data.state; activeTemplate = data.activeTemplate; selectedId = data.selectedId;
+  canvas.width = state.canvasW||1080; canvas.height = state.canvasH||1350;
+  syncAllControls(); draw(); updateUndoButtons(); snapshot();
+}
+function updateUndoButtons(){
+  $('undoBtn').disabled = historyIdx<=0;
+  $('redoBtn').disabled = historyIdx>=history.length-1;
+}
+
+/* ---------- DRAWING ---------- */
+function setFont(l){ ctx.font = `${l.fontWeight||400} ${l.fontSize}px ${l.fontFamily}`; }
+function measureLine(l,line){
+  setFont(l);
+  if(!l.letterSpacing) return ctx.measureText(line).width;
+  let w=0; for(const ch of line) w += ctx.measureText(ch).width + l.letterSpacing;
+  return Math.max(0,w-l.letterSpacing);
+}
+function layerBox(l){
+  if(l.type==='shape'||l.type==='image'||l.type==='path') return {w:l.w,h:l.h};
+  const lines = String(l.text||'').split('\n');
+  let w=0; lines.forEach(line=>{ w=Math.max(w,measureLine(l,line)); });
+  return {w:w||l.fontSize, h:lines.length*l.fontSize*(l.lineHeight||1.05)};
+}
+function drawBackground(){
+  if(state.bgType==='gradient'){
+    const g = ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+    g.addColorStop(0,state.bgFrom); g.addColorStop(1,state.bgTo);
+    ctx.fillStyle=g;
+  } else ctx.fillStyle = state.bgColor;
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  // pattern
+  ctx.save();
+  ctx.globalAlpha = 0.13; ctx.fillStyle = state.patternColor; ctx.strokeStyle = state.patternColor;
+  if(state.pattern==='dots'){
+    ctx.beginPath();
+    for(let x=30;x<canvas.width;x+=52) for(let y=30;y<canvas.height;y+=52){ ctx.moveTo(x+4,y); ctx.arc(x,y,4,0,Math.PI*2); }
+    ctx.fill();
+  } else if(state.pattern==='grid'){
+    ctx.lineWidth=2; ctx.beginPath();
+    for(let x=0;x<=canvas.width;x+=56){ ctx.moveTo(x,0); ctx.lineTo(x,canvas.height); }
+    for(let y=0;y<=canvas.height;y+=56){ ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); }
+    ctx.stroke();
+  } else if(state.pattern==='frame'){
+    ctx.lineWidth=10; ctx.strokeRect(38,38,canvas.width-76,canvas.height-76);
+    ctx.lineWidth=3; ctx.strokeRect(60,60,canvas.width-120,canvas.height-120);
+  } else if(state.pattern==='stripes'){
+    ctx.lineWidth=14; ctx.beginPath();
+    for(let x=-canvas.height;x<canvas.width;x+=64){ ctx.moveTo(x,canvas.height); ctx.lineTo(x+canvas.height,0); }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawGrid(){
+  if(!gridEnabled||exporting)return;const step=48;ctx.save();ctx.lineWidth=1;ctx.strokeStyle='rgba(20,33,61,.15)';ctx.beginPath();for(let x=0;x<=canvas.width;x+=step){ctx.moveTo(x,0);ctx.lineTo(x,canvas.height)}for(let y=0;y<=canvas.height;y+=step){ctx.moveTo(0,y);ctx.lineTo(canvas.width,y)}ctx.stroke();ctx.strokeStyle='rgba(232,93,4,.42)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(canvas.width/2,0);ctx.lineTo(canvas.width/2,canvas.height);ctx.moveTo(0,canvas.height/2);ctx.lineTo(canvas.width,canvas.height/2);ctx.stroke();ctx.restore();
+}
+function drawTextLayer(l){
+  const lines = String(l.text||'').split('\n');
+  const box = layerBox(l);
+  ctx.save();
+  ctx.translate(l.x,l.y); ctx.rotate((l.rotation||0)*Math.PI/180);
+  ctx.globalAlpha = l.opacity==null?1:l.opacity;
+  ctx.textBaseline='middle'; ctx.textAlign='left'; ctx.lineJoin='round';
+  ctx.shadowColor=(l.shadowBlur||l.shadowX||l.shadowY)?(l.shadowColor||'#000000'):'rgba(0,0,0,0)';
+  ctx.shadowBlur=l.shadowBlur||0;ctx.shadowOffsetX=l.shadowX||0;ctx.shadowOffsetY=l.shadowY||0;
+  setFont(l);
+  const fill=l.fillMode==='gradient'?ctx.createLinearGradient(-Math.max(box.w,120)/2,0,Math.max(box.w,120)/2,0):null;
+  if(fill){fill.addColorStop(0,l.color||'#111111');fill.addColorStop(1,l.color2||'#FFB703');ctx.fillStyle=fill}else ctx.fillStyle=l.color;
+  const lh = l.fontSize*(l.lineHeight||1.05), totalH = lines.length*lh, strokeWidth=+l.strokeWidth||0;
+  const paint=(text,x,y)=>{if(strokeWidth>0){ctx.strokeStyle=l.strokeColor||'#F2C94C';ctx.lineWidth=strokeWidth*2;ctx.strokeText(text,x,y)}ctx.fillText(text,x,y)};
+  lines.forEach((line,i)=>{
+    const y = -totalH/2 + lh*i + lh/2, lw = measureLine(l,line);
+    const startX=l.align==='left'?-box.w/2:l.align==='right'?box.w/2-lw:-lw/2;
+    if(!l.letterSpacing) paint(line,startX,y);
+    else {let cx=startX;for(const ch of line){paint(ch,cx,y);cx+=ctx.measureText(ch).width+l.letterSpacing}}
+  });
+  ctx.restore();
+}
+function drawShapeLayer(l){
+  ctx.save();ctx.translate(l.x,l.y);ctx.rotate((l.rotation||0)*Math.PI/180);ctx.globalAlpha=l.opacity==null?1:l.opacity;
+  ctx.fillStyle=l.color;ctx.strokeStyle=l.color;ctx.lineJoin='round';ctx.shadowColor=(l.shadowBlur||l.shadowX||l.shadowY)?(l.shadowColor||'#000000'):'rgba(0,0,0,0)';ctx.shadowBlur=l.shadowBlur||0;ctx.shadowOffsetX=l.shadowX||0;ctx.shadowOffsetY=l.shadowY||0;
+  if(l.shape==='circle'){ctx.beginPath();ctx.arc(0,0,l.w/2,0,Math.PI*2);ctx.fill();if(l.strokeWidth){ctx.strokeStyle=l.strokeColor||l.color;ctx.lineWidth=l.strokeWidth;ctx.stroke()}}
+  else if(l.shape==='ring'){ctx.lineWidth=l.strokeWidth||Math.max(6,l.h*.12);ctx.beginPath();ctx.arc(0,0,l.w/2,0,Math.PI*2);ctx.stroke()}
+  else if(l.shape==='rect'){ctx.fillRect(-l.w/2,-l.h/2,l.w,l.h);if(l.strokeWidth){ctx.strokeStyle=l.strokeColor||'#fff';ctx.lineWidth=l.strokeWidth;ctx.strokeRect(-l.w/2,-l.h/2,l.w,l.h)}}
+  else if(l.shape==='line'){ctx.fillRect(-l.w/2,-Math.max(4,l.h)/2,l.w,Math.max(4,l.h))}
+  else if(l.shape==='frame'){ctx.strokeStyle=l.color;ctx.lineWidth=l.strokeWidth||8;ctx.strokeRect(-l.w/2,-l.h/2,l.w,l.h);ctx.lineWidth=Math.max(2,(l.strokeWidth||8)*.32);ctx.strokeRect(-l.w/2+14,-l.h/2+14,l.w-28,l.h-28)}
+  else if(l.shape==='arch'){ctx.beginPath();ctx.moveTo(-l.w/2,l.h/2);ctx.lineTo(-l.w/2,-l.h*.14);ctx.quadraticCurveTo(-l.w/2,-l.h/2,0,-l.h/2);ctx.quadraticCurveTo(l.w/2,-l.h/2,l.w/2,-l.h*.14);ctx.lineTo(l.w/2,l.h/2);ctx.strokeStyle=l.color;ctx.lineWidth=l.strokeWidth||10;ctx.stroke()}
+  else if(['star','burst','diamond','triangle'].includes(l.shape)){const n=l.shape==='diamond'?4:l.shape==='triangle'?3:l.shape==='star'?10:32;ctx.beginPath();for(let i=0;i<n;i++){let radius;if(l.shape==='diamond')radius=i%2===0?Math.min(l.w,l.h)*.5:Math.min(l.w,l.h)*.5;else if(l.shape==='triangle')radius=Math.min(l.w,l.h)*.52;else if(l.shape==='star')radius=i%2===0?Math.min(l.w,l.h)*.5:Math.min(l.w,l.h)*.22;else radius=i%2===0?Math.min(l.w,l.h)*.5:Math.min(l.w,l.h)*.35;const angle=-Math.PI/2+i*Math.PI*2/n,x=Math.cos(angle)*radius,y=Math.sin(angle)*radius;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath();ctx.fill();if(l.strokeWidth){ctx.strokeStyle=l.strokeColor||'#fff';ctx.lineWidth=l.strokeWidth;ctx.stroke()}}
+  else if(l.shape==='flower'){const r=Math.min(l.w,l.h)*.34;for(let i=0;i<8;i++){ctx.save();ctx.rotate(i*Math.PI/4);ctx.beginPath();ctx.ellipse(0,-r*.72,r*.27,r*.48,0,0,Math.PI*2);ctx.fill();ctx.restore()}ctx.beginPath();ctx.arc(0,0,r*.32,0,Math.PI*2);ctx.fillStyle=l.strokeColor||'#F2C94C';ctx.fill()}
+  else if(l.shape==='lotus'){const w=l.w/2,h=l.h/2;ctx.beginPath();ctx.moveTo(-w,0);ctx.quadraticCurveTo(-w*.55,-h*.5,0,0);ctx.quadraticCurveTo(w*.55,-h*.5,w,0);ctx.quadraticCurveTo(w*.5,h*.7,0,h);ctx.quadraticCurveTo(-w*.5,h*.7,-w,0);ctx.closePath();ctx.fill();if(l.strokeWidth){ctx.strokeStyle=l.strokeColor||'#fff';ctx.lineWidth=l.strokeWidth;ctx.stroke()}ctx.beginPath();ctx.moveTo(0,h*.85);ctx.quadraticCurveTo(-w*.12,0,0,-h*.9);ctx.quadraticCurveTo(w*.12,0,0,h*.85);ctx.strokeStyle=l.strokeColor||'#F2C94C';ctx.lineWidth=Math.max(2,l.strokeWidth||3);ctx.stroke()}
+  ctx.restore();
+}
+const IMAGE_CACHE=new Map(),TEXTURE_CACHE=new Map();
+function drawImageLayer(l){
+  if(!l.src)return;let img=IMAGE_CACHE.get(l.src);if(!img){img=new Image();IMAGE_CACHE.set(l.src,img);img.onload=()=>draw();img.src=l.src;if(!img.complete)return}
+  if(!img.naturalWidth)return;ctx.save();ctx.translate(l.x,l.y);ctx.rotate((l.rotation||0)*Math.PI/180);ctx.globalAlpha=l.opacity==null?1:l.opacity;ctx.filter=`brightness(${l.brightness||100}%) saturate(${l.saturation==null?100:l.saturation}%)`;ctx.shadowColor=(l.shadowBlur||l.shadowX||l.shadowY)?(l.shadowColor||'#000'):'rgba(0,0,0,0)';ctx.shadowBlur=l.shadowBlur||0;ctx.shadowOffsetX=l.shadowX||0;ctx.shadowOffsetY=l.shadowY||0;
+  const w=l.w,h=l.h,iw=img.naturalWidth,ih=img.naturalHeight;let sx=0,sy=0,sw=iw,sh=ih;
+  if(l.fit==='cover'){const scale=Math.max(w/iw,h/ih);sw=w/scale;sh=h/scale;sx=(iw-sw)/2;sy=(ih-sh)/2}else{const scale=Math.min(w/iw,h/ih);const dw=iw*scale,dh=ih*scale;ctx.drawImage(img,-dw/2,-dh/2,dw,dh);ctx.restore();return}
+  ctx.drawImage(img,sx,sy,sw,sh,-w/2,-h/2,w,h);if(l.strokeWidth){ctx.filter='none';ctx.strokeStyle=l.strokeColor||'#fff';ctx.lineWidth=l.strokeWidth;ctx.strokeRect(-w/2,-h/2,w,h)}ctx.restore();
+}
+function textureTile(kind){
+  if(TEXTURE_CACHE.has(kind))return TEXTURE_CACHE.get(kind);const c=document.createElement('canvas');c.width=c.height=128;const t=c.getContext('2d');
+  if(kind==='halftone'||kind==='risograph'){
+    const step=kind==='halftone'?10:12;
+    for(let y=0;y<128;y+=step)for(let x=0;x<128;x+=step){t.beginPath();t.fillStyle=kind==='halftone'?'rgba(20,17,13,.34)':(x%24<12?'rgba(239,57,44,.25)':'rgba(24,61,143,.28)');t.arc(x+(y%24?3:0),y+2,kind==='halftone'?2.3:2,0,Math.PI*2);t.fill()}
+  }else{
+    const im=t.createImageData(128,128);let seed=417;
+    for(let i=0;i<im.data.length;i+=4){seed=(seed*1664525+1013904223)>>>0;const n=(seed>>>24)&255,alpha=kind==='fibers'?(n>235?105:n<15?45:12):(n>242?65:n<10?28:12);im.data[i]=79;im.data[i+1]=58;im.data[i+2]=38;im.data[i+3]=alpha}
+    t.putImageData(im,0,0);
+    if(kind==='paper'||kind==='fibers'){for(let i=0;i<36;i++){seed=(seed*1664525+1013904223)>>>0;const x=seed%128;seed=(seed*1664525+1013904223)>>>0;const y=seed%128;t.strokeStyle=kind==='fibers'?'rgba(74,48,28,.22)':'rgba(87,66,42,.12)';t.lineWidth=1;t.beginPath();t.moveTo(x,y);t.lineTo(x+(seed%17)-8,y+(seed%7)-3);t.stroke()}}
+  }
+  TEXTURE_CACHE.set(kind,c);return c;
+}
+function drawTexture(){
+  const kind=state.texture||'none',amount=+(state.textureAmount||0);if(kind==='none'||amount<=0)return;const tile=textureTile(kind);ctx.save();ctx.globalAlpha=amount/100;ctx.globalCompositeOperation=(kind==='paper'||kind==='fibers')?'multiply':'soft-light';ctx.fillStyle=ctx.createPattern(tile,'repeat');ctx.fillRect(0,0,canvas.width,canvas.height);ctx.restore();
+}
+function drawPathLayer(l){
+  if(!l.points||!l.points.length)return;ctx.save();ctx.translate(l.x,l.y);ctx.rotate((l.rotation||0)*Math.PI/180);ctx.globalAlpha=l.opacity==null?1:l.opacity;ctx.strokeStyle=l.color;ctx.fillStyle=l.color;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=(l.shadowBlur||l.shadowX||l.shadowY)?(l.shadowColor||'#000'):'rgba(0,0,0,0)';ctx.shadowBlur=l.shadowBlur||0;ctx.shadowOffsetX=l.shadowX||0;ctx.shadowOffsetY=l.shadowY||0;ctx.globalCompositeOperation=l.tool==='marker'?'multiply':'source-over';
+  if(l.points.length===1){ctx.beginPath();ctx.arc(l.points[0].x,l.points[0].y,Math.max(1,(l.strokeWidth||4)/2),0,Math.PI*2);ctx.fill();ctx.restore();return}
+  for(let i=1;i<l.points.length;i++){const a=l.points[i-1],b=l.points[i],pressure=Math.max(.15,((a.p==null?.5:a.p)+(b.p==null?.5:b.p))/2);let factor=l.tool==='marker'?1.15:l.tool==='pencil'?.68:(.4+pressure*1.2);ctx.lineWidth=Math.max(1,(l.strokeWidth||4)*factor);ctx.beginPath();ctx.moveTo(a.x,a.y);const smooth=(l.smoothness==null?60:l.smoothness)/100,cx=a.x+(b.x-a.x)*smooth*.5,cy=a.y+(b.y-a.y)*smooth*.5;ctx.quadraticCurveTo(cx,cy,b.x,b.y);if(l.tool==='pencil'){ctx.globalAlpha=(l.opacity==null?.62:l.opacity)*.68;ctx.stroke();ctx.globalAlpha=(l.opacity==null?.62:l.opacity)*.34;ctx.lineWidth=Math.max(.7,ctx.lineWidth*.55);ctx.beginPath();ctx.moveTo(a.x+1,a.y-1);ctx.quadraticCurveTo(cx+1,cy-1,b.x+1,b.y-1);ctx.stroke();ctx.globalAlpha=l.opacity==null?1:l.opacity}else ctx.stroke()}
+  ctx.restore();
+}
+function pathBounds(l){if(!l.points||!l.points.length)return;const xs=l.points.map(p=>p.x),ys=l.points.map(p=>p.y),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),cx=(minX+maxX)/2,cy=(minY+maxY)/2;l.points.forEach(p=>{p.x-=cx;p.y-=cy});l.x+=cx;l.y+=cy;l.w=Math.max(maxX-minX,l.strokeWidth||2);l.h=Math.max(maxY-minY,l.strokeWidth||2)}
+function drawPathNodes(l){if(exporting||activeTool!=='nodes'||!l||l.type!=='path')return;ctx.save();ctx.translate(l.x,l.y);ctx.rotate((l.rotation||0)*Math.PI/180);for(let i=0;i<l.points.length;i++){const p=l.points[i];ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);ctx.fillStyle=i===nodeDrag?.index?'#E85D04':'#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#14213D';ctx.stroke()}ctx.restore()}
+function drawSelection(l){
+  if(exporting || !l) return;
+  const box = layerBox(l);
+  ctx.save();
+  ctx.translate(l.x,l.y); ctx.rotate((l.rotation||0)*Math.PI/180);
+  ctx.strokeStyle='#E85D04'; ctx.lineWidth=4; ctx.setLineDash([14,10]);
+  ctx.strokeRect(-box.w/2-14,-box.h/2-14,box.w+28,box.h+28);
+  ctx.setLineDash([]);
+  ctx.fillStyle='#E85D04';
+  ctx.beginPath(); ctx.arc(0,-box.h/2-14,10,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  drawBackground();
+  drawGrid();
+  state.layers.filter(l=>l.visible!==false).forEach(l=>{
+    if(l.type==='text') drawTextLayer(l); else if(l.type==='image') drawImageLayer(l); else if(l.type==='path') drawPathLayer(l); else drawShapeLayer(l);
+  });
+  drawTexture();
+  const sel = selectedLayer();
+  if(sel && sel.visible!==false) drawSelection(sel);
+  if(sel && sel.type==='path')drawPathNodes(sel);
+  $('sizeInfo').textContent = canvas.width+' × '+canvas.height+' px';
+}
+function setZoom(z,fit=false){const stage=$('posterStage'),r=stage.getBoundingClientRect();zoomFitMode=fit;if(fit){const mobile=window.innerWidth<=980,maxW=mobile?Math.min(window.innerWidth-40,520):Math.max(280,r.width-44),maxH=mobile?Math.max(280,window.innerHeight*.72):Math.max(280,r.height-170);zoomLevel=Math.min(maxW/canvas.width,maxH/canvas.height,1)}else zoomLevel=Math.max(.12,Math.min(3,z));canvas.style.width=Math.round(canvas.width*zoomLevel)+'px';$('zoomValue').textContent=fit?`Fit · ${Math.round(zoomLevel*100)}%`:`${Math.round(zoomLevel*100)}%`}
+
+/* ---------- CONTROLS SYNC ---------- */
+function syncAllControls(){
+  $('bgColor').value = state.bgColor||'#FAF3E3';
+  $('bgColorText').value = state.bgColor||'#FAF3E3';
+  $('patternSelect').value = state.pattern||'none';
+  $('patternColor').value = state.patternColor||'#14213D';
+  $('textureSelect').value=state.texture||'none';$('textureAmount').value=state.textureAmount==null?32:state.textureAmount;$('textureAmountVal').textContent=$('textureAmount').value+'%';
+  const sizeKey=`${canvas.width}x${canvas.height}`;if([...$('sizeSelect').options].some(o=>o.value===sizeKey))$('sizeSelect').value=sizeKey;
+  document.querySelectorAll('.tpl-card').forEach(c=>c.classList.toggle('active',c.dataset.id===activeTemplate));
+  renderLayersList(); syncSelectionPanel();
+}
+function syncSelectionPanel(){
+  const l = selectedLayer();
+  $('noSelection').classList.toggle('hidden',!!l);
+  $('commonProps').classList.toggle('hidden',!l);
+  $('textProps').classList.toggle('hidden',!(l&&l.type==='text'));
+  $('shapeProps').classList.toggle('hidden',!(l&&l.type==='shape'));
+  $('imageProps').classList.toggle('hidden',!(l&&l.type==='image'));
+  $('pathProps').classList.toggle('hidden',!(l&&l.type==='path'));
+  $('selectedInfo').textContent = l ? ('Selected: '+(l.type==='text'?String(l.text).split('\n')[0].slice(0,24):l.type==='image'?'image layer':l.type==='path'?(l.tool+' stroke'):l.shape)) : 'Koi layer select nahi hai';
+  if(!l) return;
+  $('opacity').value = Math.round((l.opacity==null?1:l.opacity)*100);
+  $('opacityVal').textContent = $('opacity').value+'%';
+  $('strokeColor').value=l.strokeColor||'#F2C94C';$('strokeWidth').value=l.strokeWidth||0;$('strokeWidthVal').textContent=(l.strokeWidth||0)+'px';
+  $('shadowColor').value=l.shadowColor||'#17120F';$('shadowBlur').value=l.shadowBlur||0;$('shadowBlurVal').textContent=(l.shadowBlur||0)+'px';$('shadowX').value=l.shadowX||0;$('shadowY').value=l.shadowY||0;
+  if(l.type==='text'){ 
+    $('textFillMode').value=l.fillMode||'solid';$('textColor2').value=l.color2||'#FFB703';
+    $('textContent').value = l.text;
+    $('fontFamily').value = l.fontFamily;
+    $('fontWeight').value = String(l.fontWeight||400);
+    $('fontSize').value = l.fontSize; $('fontSizeVal').textContent = l.fontSize+'px';
+    $('textColor').value = l.color; $('textColorText').value = l.color;
+    $('letterSpacing').value = l.letterSpacing||0; $('spacingVal').textContent = (l.letterSpacing||0)+'px';
+    $('lineHeight').value = Math.round((l.lineHeight||1.05)*100); $('lineHeightVal').textContent = (l.lineHeight||1.05).toFixed(2);
+    $('rotation').value = l.rotation||0; $('rotationVal').textContent = (l.rotation||0)+'°';
+    document.querySelectorAll('#alignRow button').forEach(b=>b.classList.toggle('active',b.dataset.align===l.align));
+  } else if(l.type==='shape'){
+    $('shapeColor').value = l.color; $('shapeColorText').value = l.color;
+    $('shapeW').value = l.w; $('shapeWVal').textContent = Math.round(l.w)+'px';
+    $('shapeH').value = l.h; $('shapeHVal').textContent = Math.round(l.h)+'px';
+    $('shapeRotation').value = l.rotation||0; $('shapeRotationVal').textContent = (l.rotation||0)+'°';
+  } else if(l.type==='image'){
+    $('imageFit').value=l.fit||'cover';$('imageW').value=l.w;$('imageWVal').textContent=Math.round(l.w)+'px';$('imageH').value=l.h;$('imageHVal').textContent=Math.round(l.h)+'px';
+    $('imageBrightness').value=l.brightness||100;$('imageBrightnessVal').textContent=(l.brightness||100)+'%';$('imageSaturation').value=l.saturation==null?100:l.saturation;$('imageSaturationVal').textContent=(l.saturation==null?100:l.saturation)+'%';$('imageRotation').value=l.rotation||0;$('imageRotationVal').textContent=(l.rotation||0)+'°';
+  } else if(l.type==='path'){
+    $('pathColor').value=l.color;$('pathWidth').value=l.strokeWidth;$('pathWidthVal').textContent=Math.round(l.strokeWidth)+'px';$('pathSmooth').value=l.smoothness==null?60:l.smoothness;$('pathSmoothVal').textContent=(l.smoothness==null?60:l.smoothness)+'%';$('pathW').value=l.w;$('pathWVal').textContent=Math.round(l.w)+'px';$('pathH').value=l.h;$('pathHVal').textContent=Math.round(l.h)+'px';$('pathRotation').value=l.rotation||0;$('pathRotationVal').textContent=(l.rotation||0)+'°';
+  }
+}
+function renderLayersList(){
+  const wrap = $('layersList'); wrap.innerHTML='';
+  if(!state.layers.length){ wrap.innerHTML='<div class="empty-box">Koi layer nahi hai.<br>Left side se Text add karo.</div>'; return; }
+  [...state.layers].reverse().forEach(l=>{
+    const div=document.createElement('div');
+    div.className='layer-item'+(l.id===selectedId?' selected':'');
+    const name = l.type==='text' ? (String(l.text).split('\n')[0]||'(empty text)') : l.type==='image'?'Placed image / photo':l.type==='path'?(l.tool+' vector stroke'):('● '+l.shape);
+    div.innerHTML = `<span>${l.type==='text'?'Aa':l.type==='image'?'▧':l.type==='path'?'✒':'■'}</span><span class="name"></span>
+      <button data-act="up" title="Aage lao">↑</button><button data-act="down" title="Peeche bhejo">↓</button>
+      <button data-act="eye" title="Dikhao/Chhupao">${l.visible===false?'🚫':'👁'}</button>
+      <button data-act="del" title="Delete">✕</button>`;
+    div.querySelector('.name').textContent = name;
+    div.addEventListener('click',e=>{
+      const act = e.target.dataset.act;
+      selectLayer(l.id);
+      if(act==='up'){ moveLayer(l.id,1); }
+      if(act==='down'){ moveLayer(l.id,-1); }
+      if(act==='eye'){ l.visible = l.visible===false?true:false; draw(); renderLayersList(); pushHistory(); }
+      if(act==='del'){ deleteLayer(l.id); }
+    });
+    wrap.appendChild(div);
+  });
+}
+function moveLayer(id,dir){
+  const i = state.layers.findIndex(l=>l.id===id);
+  const j = i+dir;
+  if(j<0||j>=state.layers.length) return;
+  [state.layers[i],state.layers[j]]=[state.layers[j],state.layers[i]];
+  draw(); renderLayersList(); pushHistory(true);
+}
+function selectLayer(id){ selectedId=id; draw(); syncSelectionPanel(); renderLayersList(); }
+function deleteLayer(id){
+  state.layers = state.layers.filter(l=>l.id!==id);
+  if(selectedId===id) selectedId=null;
+  draw(); syncSelectionPanel(); renderLayersList(); pushHistory(true);
+}
+function duplicateLayer(id){
+  const src = state.layers.find(l=>l.id===id); if(!src) return;
+  const copy = JSON.parse(JSON.stringify(src));
+  copy.id = uid(); copy.x+=36; copy.y+=36;
+  state.layers.push(copy); selectedId=copy.id;
+  draw(); syncSelectionPanel(); renderLayersList(); pushHistory(true);
+}
+
+/* ---------- DRAGGING ---------- */
+let dragging=null;
+function canvasPos(e){
+  const r = canvas.getBoundingClientRect();
+  return { x:(e.clientX-r.left)*(canvas.width/r.width), y:(e.clientY-r.top)*(canvas.height/r.height) };
+}
+function hitLayer(p){
+  for(let i=state.layers.length-1;i>=0;i--){
+    const l=state.layers[i]; if(l.visible===false) continue;
+    const b=layerBox(l);
+    if(Math.abs(p.x-l.x)<=b.w/2+10 && Math.abs(p.y-l.y)<=b.h/2+10) return l;
+  }
+  return null;
+}
+function pointerLocal(p,l){const a=-(l.rotation||0)*Math.PI/180,dx=p.x-l.x,dy=p.y-l.y;return{x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)}}
+function nearestPath(p){for(let i=state.layers.length-1;i>=0;i--){const l=state.layers[i];if(l.type!=='path'||l.visible===false||!l.points?.length)continue;const q=pointerLocal(p,l),pad=Math.max(18,(l.strokeWidth||4)*1.4);for(let j=1;j<l.points.length;j++){const a=l.points[j-1],b=l.points[j],dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((q.x-a.x)*dx+(q.y-a.y)*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(q.x-a.x-t*dx,q.y-a.y-t*dy);if(d<pad)return l}if(l.points.length===1&&Math.hypot(q.x-l.points[0].x,q.y-l.points[0].y)<pad)return l}return null}
+function updatePathSize(l){if(!l.points?.length)return;const xs=l.points.map(p=>p.x),ys=l.points.map(p=>p.y);l.w=Math.max(Math.max(...xs)-Math.min(...xs),l.strokeWidth||2);l.h=Math.max(Math.max(...ys)-Math.min(...ys),l.strokeWidth||2)}
+function simplifyPath(l,tolerance=2.5){const pts=l.points;if(pts.length<3)return;const keep=new Uint8Array(pts.length);keep[0]=keep[pts.length-1]=1;const stack=[[0,pts.length-1]];while(stack.length){const [a,b]=stack.pop(),p1=pts[a],p2=pts[b],dx=p2.x-p1.x,dy=p2.y-p1.y,den=dx*dx+dy*dy||1;let max=tolerance,index=-1;for(let i=a+1;i<b;i++){const t=Math.max(0,Math.min(1,((pts[i].x-p1.x)*dx+(pts[i].y-p1.y)*dy)/den)),d=Math.hypot(pts[i].x-p1.x-t*dx,pts[i].y-p1.y-t*dy);if(d>max){max=d;index=i}}if(index>=0){keep[index]=1;stack.push([a,index],[index,b])}}l.points=pts.filter((_,i)=>keep[i])}
+canvas.addEventListener('pointerdown',e=>{
+  const p=canvasPos(e);
+  if(['pen','pencil','marker'].includes(activeTool)){activeStroke=pathLayer(activeTool,p.x,p.y,drawColor,drawWidth);activeStroke.points=[{x:0,y:0,p:e.pressure||.5}];selectedId=activeStroke.id;state.layers.push(activeStroke);canvas.setPointerCapture(e.pointerId);draw();syncSelectionPanel();return}
+  if(activeTool==='eraser'){const l=nearestPath(p);if(l)deleteLayer(l.id);return}
+  if(activeTool==='nodes'){
+    const l=selectedLayer();if(!l||l.type!=='path'){const hit=hitLayer(p);if(hit)selectLayer(hit.id);return}
+    const q=pointerLocal(p,l);let best=-1,dist=24;for(let i=0;i<l.points.length;i++){const d=Math.hypot(q.x-l.points[i].x,q.y-l.points[i].y);if(d<dist){dist=d;best=i}}if(best>=0){nodeDrag={id:l.id,index:best};canvas.setPointerCapture(e.pointerId)}return
+  }
+  const l=hitLayer(p);if(l){selectLayer(l.id);dragging={id:l.id,dx:p.x-l.x,dy:p.y-l.y};canvas.setPointerCapture(e.pointerId)}else{selectedId=null;draw();syncSelectionPanel();renderLayersList()}
+});
+canvas.addEventListener('pointermove',e=>{
+  const p=canvasPos(e);
+  if(activeStroke){const q={x:p.x-activeStroke.x,y:p.y-activeStroke.y,p:e.pressure||.5},last=activeStroke.points.at(-1);if(Math.hypot(q.x-last.x,q.y-last.y)>1.2){activeStroke.points.push(q);updatePathSize(activeStroke);draw()}return}
+  if(nodeDrag){const l=selectedLayer();if(l&&l.type==='path'){const q=pointerLocal(p,l),pt=l.points[nodeDrag.index];pt.x=q.x;pt.y=q.y;updatePathSize(l);draw()}return}
+  if(!dragging)return;const l=selectedLayer();if(l){const x=p.x-dragging.dx,y=p.y-dragging.dy,step=48;l.x=Math.round(snapEnabled?Math.round(x/step)*step:x);l.y=Math.round(snapEnabled?Math.round(y/step)*step:y);draw()}
+});
+canvas.addEventListener('pointerup',()=>{if(activeStroke){simplifyPath(activeStroke,Math.max(1.5,activeStroke.strokeWidth*.045));pathBounds(activeStroke);activeStroke=null;draw();syncSelectionPanel();renderLayersList();pushHistory(true)}if(nodeDrag){const l=selectedLayer();if(l&&l.type==='path')pathBounds(l);nodeDrag=null;draw();syncSelectionPanel();renderLayersList();pushHistory(true)}if(dragging){dragging=null;pushHistory(true)}});
+canvas.addEventListener('pointercancel',()=>{if(activeStroke){simplifyPath(activeStroke,Math.max(1.5,activeStroke.strokeWidth*.045));pathBounds(activeStroke);activeStroke=null;pushHistory(true)}if(nodeDrag){nodeDrag=null;const l=selectedLayer();if(l?.type==='path')pathBounds(l);pushHistory(true)}dragging=null;draw()});
+$('zoomFit').addEventListener('click',()=>setZoom(1,true));$('zoomIn').addEventListener('click',()=>setZoom(zoomLevel*1.2,false));$('zoomOut').addEventListener('click',()=>setZoom(zoomLevel/1.2,false));window.addEventListener('resize',()=>{if(zoomFitMode)setZoom(1,true)});
+$('gridToggle').addEventListener('click',()=>{gridEnabled=!gridEnabled;$('gridToggle').textContent=gridEnabled?'▦ Grid on':'▦ Grid off';draw()});
+$('snapToggle').addEventListener('change',e=>{snapEnabled=e.target.checked});
+$('alignCenterX').addEventListener('click',()=>{const l=selectedLayer();if(l){l.x=canvas.width/2;draw();pushHistory(true)}});
+$('alignCenterY').addEventListener('click',()=>{const l=selectedLayer();if(l){l.y=canvas.height/2;draw();pushHistory(true)}});
+document.querySelectorAll('.drawTool').forEach(b=>b.addEventListener('click',()=>{activeTool=b.dataset.tool;document.querySelectorAll('.drawTool').forEach(x=>x.classList.toggle('active',x===b));draw();$('selectedInfo').textContent=activeTool==='select'?'Select / move layers':activeTool==='nodes'?'Edit vector nodes':activeTool==='eraser'?'Erase a drawn vector stroke':`${activeTool} drawing tool active`}));
+$('drawColor').addEventListener('input',e=>{drawColor=e.target.value});
+$('drawWidth').addEventListener('input',e=>{drawWidth=+e.target.value;$('drawWidthVal').textContent=drawWidth+' px'});
+$('pathColor').addEventListener('input',e=>{const l=selectedLayer();if(l&&l.type==='path'){l.color=e.target.value;draw();pushHistory()}});
+$('pathWidth').addEventListener('input',e=>{const l=selectedLayer();if(l&&l.type==='path'){l.strokeWidth=+e.target.value;$('pathWidthVal').textContent=e.target.value+'px';updatePathSize(l);draw();pushHistory()}});
+$('pathSmooth').addEventListener('input',e=>{const l=selectedLayer();if(l&&l.type==='path'){l.smoothness=+e.target.value;$('pathSmoothVal').textContent=e.target.value+'%';draw();pushHistory()}});
+$('pathW').addEventListener('input',e=>{const l=selectedLayer();if(l&&l.type==='path'){const next=+e.target.value,scale=next/(l.w||1);l.points.forEach(p=>p.x*=scale);l.w=next;$('pathWVal').textContent=next+'px';draw();pushHistory()}});
+$('pathH').addEventListener('input',e=>{const l=selectedLayer();if(l&&l.type==='path'){const next=+e.target.value,scale=next/(l.h||1);l.points.forEach(p=>p.y*=scale);l.h=next;$('pathHVal').textContent=next+'px';draw();pushHistory()}});
+$('pathRotation').addEventListener('input',e=>{const l=selectedLayer();if(l&&l.type==='path'){l.rotation=+e.target.value;$('pathRotationVal').textContent=e.target.value+'°';draw();pushHistory()}});
+
+/* ---------- EVENTS ---------- */
+function bindText(id,prop,parse){
+  $(id).addEventListener('input',e=>{
+    const l=selectedLayer(); if(!l||l.type!=='text') return;
+    l[prop]= parse?parse(e.target.value):e.target.value;
+    draw(); renderLayersList(); pushHistory();
+  });
+}
+bindText('textContent','text');
+$('fontFamily').addEventListener('change',e=>{ const l=selectedLayer(); if(l){l.fontFamily=e.target.value;draw();pushHistory(true);} });
+$('fontWeight').addEventListener('change',e=>{ const l=selectedLayer(); if(l){l.fontWeight=+e.target.value;draw();pushHistory(true);} });
+$('fontSize').addEventListener('input',e=>{ const l=selectedLayer(); if(l){l.fontSize=+e.target.value;$('fontSizeVal').textContent=e.target.value+'px';draw();pushHistory();} });
+$('letterSpacing').addEventListener('input',e=>{ const l=selectedLayer(); if(l){l.letterSpacing=+e.target.value;$('spacingVal').textContent=e.target.value+'px';draw();pushHistory();} });
+$('lineHeight').addEventListener('input',e=>{ const l=selectedLayer(); if(l){l.lineHeight=+e.target.value/100;$('lineHeightVal').textContent=(+e.target.value/100).toFixed(2);draw();pushHistory();} });
+$('rotation').addEventListener('input',e=>{ const l=selectedLayer(); if(l){l.rotation=+e.target.value;$('rotationVal').textContent=e.target.value+'°';draw();pushHistory();} });
+$('textColor').addEventListener('input',e=>{ const l=selectedLayer(); if(l){l.color=e.target.value;$('textColorText').value=e.target.value;draw();pushHistory();} });
+$('textColorText').addEventListener('change',e=>{ const l=selectedLayer(); if(l&&/^#[0-9a-fA-F]{6}$/.test(e.target.value)){l.color=e.target.value;$('textColor').value=e.target.value;draw();pushHistory(true);} });
+$('textFillMode').addEventListener('change',e=>{const l=selectedLayer();if(l&&l.type==='text'){l.fillMode=e.target.value;draw();pushHistory(true)}});
+$('textColor2').addEventListener('input',e=>{const l=selectedLayer();if(l&&l.type==='text'){l.color2=e.target.value;draw();pushHistory()}});
+document.querySelectorAll('#alignRow button').forEach(b=>b.addEventListener('click',()=>{
+  const l=selectedLayer(); if(!l) return; l.align=b.dataset.align; draw(); syncSelectionPanel(); pushHistory(true);
+}));
+// shape
+$('shapeColor').addEventListener('input',e=>{ const l=selectedLayer(); if(l){l.color=e.target.value;$('shapeColorText').value=e.target.value;draw();pushHistory();} });
+$('shapeColorText').addEventListener('change',e=>{ const l=selectedLayer(); if(l&&/^#[0-9a-fA-F]{6}$/.test(e.target.value)){l.color=e.target.value;$('shapeColor').value=e.target.value;draw();pushHistory(true);} });
+$('shapeW').addEventListener('input',e=>{ const l=selectedLayer(); if(l){l.w=+e.target.value;$('shapeWVal').textContent=e.target.value+'px';draw();pushHistory();} });
+$('shapeH').addEventListener('input',e=>{ const l=selectedLayer(); if(l){l.h=+e.target.value;$('shapeHVal').textContent=e.target.value+'px';draw();pushHistory();} });
+$('shapeRotation').addEventListener('input',e=>{ const l=selectedLayer(); if(l){l.rotation=+e.target.value;$('shapeRotationVal').textContent=e.target.value+'°';draw();pushHistory();} });
+// common
+$('opacity').addEventListener('input',e=>{ const l=selectedLayer(); if(l){l.opacity=+e.target.value/100;$('opacityVal').textContent=e.target.value+'%';draw();pushHistory();} });
+$('strokeColor').addEventListener('input',e=>{const l=selectedLayer();if(l){l.strokeColor=e.target.value;if(l.type==='path')l.color=e.target.value;draw();pushHistory()}});
+$('strokeWidth').addEventListener('input',e=>{const l=selectedLayer();if(l){l.strokeWidth=+e.target.value;$('strokeWidthVal').textContent=e.target.value+'px';if(l.type==='path')updatePathSize(l);draw();pushHistory()}});
+$('shadowColor').addEventListener('input',e=>{const l=selectedLayer();if(l){l.shadowColor=e.target.value;draw();pushHistory()}});
+$('shadowBlur').addEventListener('input',e=>{const l=selectedLayer();if(l){l.shadowBlur=+e.target.value;$('shadowBlurVal').textContent=e.target.value+'px';draw();pushHistory()}});
+$('shadowX').addEventListener('input',e=>{const l=selectedLayer();if(l){l.shadowX=+e.target.value;draw();pushHistory()}});
+$('shadowY').addEventListener('input',e=>{const l=selectedLayer();if(l){l.shadowY=+e.target.value;draw();pushHistory()}});
+$('imageFit').addEventListener('change',e=>{const l=selectedLayer();if(l&&l.type==='image'){l.fit=e.target.value;draw();pushHistory(true)}});
+$('imageW').addEventListener('input',e=>{const l=selectedLayer();if(l&&l.type==='image'){l.w=+e.target.value;$('imageWVal').textContent=e.target.value+'px';draw();pushHistory()}});
+$('imageH').addEventListener('input',e=>{const l=selectedLayer();if(l&&l.type==='image'){l.h=+e.target.value;$('imageHVal').textContent=e.target.value+'px';draw();pushHistory()}});
+$('imageBrightness').addEventListener('input',e=>{const l=selectedLayer();if(l&&l.type==='image'){l.brightness=+e.target.value;$('imageBrightnessVal').textContent=e.target.value+'%';draw();pushHistory()}});
+$('imageSaturation').addEventListener('input',e=>{const l=selectedLayer();if(l&&l.type==='image'){l.saturation=+e.target.value;$('imageSaturationVal').textContent=e.target.value+'%';draw();pushHistory()}});
+$('imageRotation').addEventListener('input',e=>{const l=selectedLayer();if(l&&l.type==='image'){l.rotation=+e.target.value;$('imageRotationVal').textContent=e.target.value+'°';draw();pushHistory()}});
+$('dupBtn').addEventListener('click',()=>{ if(selectedId) duplicateLayer(selectedId); });
+$('delBtn').addEventListener('click',()=>{ if(selectedId) deleteLayer(selectedId); });
+// background
+$('bgColor').addEventListener('input',e=>{ state.bgType='solid'; state.bgColor=e.target.value; $('bgColorText').value=e.target.value; draw(); pushHistory(); });
+$('bgColorText').addEventListener('change',e=>{ if(/^#[0-9a-fA-F]{6}$/.test(e.target.value)){state.bgType='solid';state.bgColor=e.target.value;$('bgColor').value=e.target.value;draw();pushHistory(true);} });
+$('patternSelect').addEventListener('change',e=>{ state.pattern=e.target.value; draw(); pushHistory(true); });
+$('patternColor').addEventListener('input',e=>{ state.patternColor=e.target.value; draw(); pushHistory(); });
+$('textureSelect').addEventListener('change',e=>{state.texture=e.target.value;draw();pushHistory(true)});
+$('textureAmount').addEventListener('input',e=>{state.textureAmount=+e.target.value;$('textureAmountVal').textContent=e.target.value+'%';draw();pushHistory()});
+document.querySelectorAll('#gradientRow .grad-btn').forEach(b=>b.addEventListener('click',()=>{
+  state.bgType='gradient'; state.bgFrom=b.dataset.from; state.bgTo=b.dataset.to; draw(); pushHistory(true);
+}));
+// size
+$('sizeSelect').addEventListener('change',e=>{
+  const [w,h]=e.target.value.split('x').map(Number);
+  const sx=w/canvas.width, sy=h/canvas.height, ss=Math.min(sx,sy);
+  state.layers.forEach(l=>{l.x=Math.round(l.x*sx);l.y=Math.round(l.y*sy);if(l.type==='text'){l.fontSize=Math.max(14,Math.round(l.fontSize*ss));l.letterSpacing=Math.round((l.letterSpacing||0)*ss)}else if(l.type==='path'){l.points.forEach(p=>{p.x*=sx;p.y*=sy});l.w=Math.round(l.w*sx);l.h=Math.round(l.h*sy)}else if(l.w!=null&&l.h!=null){l.w=Math.round(l.w*sx);l.h=Math.round(l.h*sy)}if(l.strokeWidth)l.strokeWidth=Math.max(1,Math.round(l.strokeWidth*ss));if(l.shadowBlur)l.shadowBlur=Math.round(l.shadowBlur*ss);if(l.shadowX)l.shadowX=Math.round(l.shadowX*sx);if(l.shadowY)l.shadowY=Math.round(l.shadowY*sy)});
+  canvas.width=w; canvas.height=h; state.canvasW=w; state.canvasH=h;
+  draw();if(zoomFitMode)setZoom(1,true);else canvas.style.width=Math.round(canvas.width*zoomLevel)+'px';pushHistory(true);
+});
+// undo/redo
+$('undoBtn').addEventListener('click',()=>{ if(historyIdx>0){historyIdx--;restoreHistory(historyIdx);} });
+$('redoBtn').addEventListener('click',()=>{ if(historyIdx<history.length-1){historyIdx++;restoreHistory(historyIdx);} });
+// keyboard
+document.addEventListener('keydown',e=>{
+  const tag=(e.target.tagName||'').toLowerCase();
+  const typing = tag==='input'||tag==='textarea'||tag==='select';
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.shiftKey){ e.preventDefault(); $('undoBtn').click(); }
+  else if((e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='y'||(e.key.toLowerCase()==='z'&&e.shiftKey))){ e.preventDefault(); $('redoBtn').click(); }
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='d'){ e.preventDefault(); if(selectedId) duplicateLayer(selectedId); }
+  else if(!typing&&(e.key==='Delete'||e.key==='Backspace')){ if(selectedId) deleteLayer(selectedId); }
+});
+// add elements
+function addLayer(l){ state.layers.push(l); selectedId=l.id; draw(); syncSelectionPanel(); renderLayersList(); pushHistory(true); canvas.scrollIntoView({behavior:'smooth',block:'center'}); }
+$('addTextBtn').addEventListener('click',()=>addLayer(textLayer('YOUR TEXT',canvas.width/2,canvas.height/2,110,'#14213D')));
+$('addHindiBtn').addEventListener('click',()=>addLayer(textLayer('कला स्टूडियो',canvas.width/2,canvas.height/2,100,'#E85D04',{fontFamily:"'Noto Sans Devanagari',sans-serif"})));
+$('addCircleBtn').addEventListener('click',()=>addLayer(shapeLayer('circle',canvas.width/2,canvas.height/2,180,180,'#E85D04')));
+$('addRectBtn').addEventListener('click',()=>addLayer(shapeLayer('rect',canvas.width/2,canvas.height/2,260,160,'#14213D')));
+$('addRingBtn').addEventListener('click',()=>addLayer(shapeLayer('ring',canvas.width/2,canvas.height/2,220,220,'#E85D04')));
+$('addLineBtn').addEventListener('click',()=>addLayer(shapeLayer('line',canvas.width/2,canvas.height/2,420,12,'#14213D')));
+$('addStarBtn').addEventListener('click',()=>addLayer(shapeLayer('burst',canvas.width/2,canvas.height/2,260,260,'#E85D04')));
+$('addFlowerBtn').addEventListener('click',()=>addLayer(shapeLayer('flower',canvas.width/2,canvas.height/2,220,220,'#EC4899',{strokeColor:'#FFB703'})));
+$('addArchBtn').addEventListener('click',()=>addLayer(shapeLayer('arch',canvas.width/2,canvas.height/2,520,720,'#0F766E',{strokeWidth:12})));
+$('addImageBtn').addEventListener('click',()=>$('imageFile').click());
+$('imageFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{const probe=new Image();probe.onload=()=>{const scale=Math.min(canvas.width*.78/probe.naturalWidth,canvas.height*.58/probe.naturalHeight);const layer=imageLayer(reader.result,canvas.width/2,canvas.height/2,Math.round(probe.naturalWidth*scale),Math.round(probe.naturalHeight*scale),{fit:'contain'});addLayer(layer)};probe.src=reader.result};reader.readAsDataURL(file);e.target.value=''});
+// phrases
+PHRASES.forEach(p=>{
+  const b=document.createElement('button'); b.className='phrase'; b.textContent=p;
+  b.addEventListener('click',()=>{
+    const isHindi = /[\u0900-\u097F]/.test(p);
+    addLayer(textLayer(p,canvas.width/2,canvas.height/2,84,isHindi?'#E85D04':'#14213D',{fontFamily:isHindi?"'Noto Sans Devanagari',sans-serif":"'Archivo Black',sans-serif"}));
+  });
+  $('phraseWrap').appendChild(b);
+});
+// swatches maker
+function makeSwatches(containerId,apply){
+  const c=$(containerId);
+  PALETTE.forEach(col=>{
+    const s=document.createElement('button'); s.className='sw'; s.style.background=col; s.title=col;
+    s.addEventListener('click',()=>apply(col));
+    c.appendChild(s);
+  });
+}
+makeSwatches('bgSwatches',col=>{ state.bgType='solid'; state.bgColor=col; $('bgColor').value=col; $('bgColorText').value=col; draw(); pushHistory(true); });
+makeSwatches('textSwatches',col=>{ const l=selectedLayer(); if(l){l.color=col;$('textColor').value=col;$('textColorText').value=col;draw();pushHistory(true);} });
+makeSwatches('shapeSwatches',col=>{ const l=selectedLayer(); if(l){l.color=col;$('shapeColor').value=col;$('shapeColorText').value=col;draw();pushHistory(true);} });
+// templates UI
+TEMPLATES.forEach(t=>{
+  const card=document.createElement('div'); card.className='tpl-card'; card.dataset.id=t.id;
+  card.innerHTML=`<div class="tpl-preview" style="color:${t.iconColor};font-size:26px"></div><b>${t.name}</b><span>${t.desc}</span>`;
+  card.querySelector('.tpl-preview').textContent=t.icon;
+  card.addEventListener('click',()=>{
+    const oldW=state.canvasW||1080, oldH=state.canvasH||1350;
+    state=t.make(); state.canvasW=oldW; state.canvasH=oldH;
+    activeTemplate=t.id; selectedId=null;
+    syncAllControls(); draw(); pushHistory(true);
+  });
+  $('templateList').appendChild(card);
+});
+// export / save / open
+function downloadBlob(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
+function xmlEscape(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&apos;'}[c]))}
+function exportSvg(){
+  const W=canvas.width,H=canvas.height,defs=[],parts=[];if(state.bgType==='gradient')defs.push(`<linearGradient id="posterBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${xmlEscape(state.bgFrom)}"/><stop offset="1" stop-color="${xmlEscape(state.bgTo)}"/></linearGradient>`);
+  const pattern=state.pattern||'none';if(['dots','grid','stripes'].includes(pattern)){let motif='';if(pattern==='dots')motif=`<circle cx="4" cy="4" r="4" fill="${xmlEscape(state.patternColor)}"/>`;if(pattern==='grid')motif=`<path d="M56 0H0V56" fill="none" stroke="${xmlEscape(state.patternColor)}" stroke-width="2"/>`;if(pattern==='stripes')motif=`<path d="M-56 56L56-56M0 112L112 0M56 168L168 56" fill="none" stroke="${xmlEscape(state.patternColor)}" stroke-width="14"/>`;defs.push(`<pattern id="bgPattern" width="${pattern==='dots'?52:pattern==='grid'?56:112}" height="${pattern==='dots'?52:pattern==='grid'?56:112}" patternUnits="userSpaceOnUse">${motif}</pattern>`)}
+  if(state.texture&&state.texture!=='none'&&state.textureAmount>0)defs.push(`<filter id="printTexture" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${state.texture==='fibers'?.72:state.texture==='halftone'?.42:.86}" numOctaves="2" seed="11" result="noise"/><feColorMatrix in="noise" type="saturate" values="0" result="mono"/><feComponentTransfer in="mono"><feFuncA type="table" tableValues="0 ${Math.max(.05,state.textureAmount/110).toFixed(2)}"/></feComponentTransfer></filter>`);
+  const filterId=l=>{if(!(l.shadowBlur||l.shadowX||l.shadowY))return'';const id='shadow'+l.id.replace(/[^a-zA-Z0-9_-]/g,'');defs.push(`<filter id="${id}" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="${l.shadowX||0}" dy="${l.shadowY||0}" stdDeviation="${Math.max(0,(l.shadowBlur||0)/2)}" flood-color="${xmlEscape(l.shadowColor||'#000')}"/></filter>`);return id};
+  if(state.bgType==='gradient')parts.push(`<rect width="${W}" height="${H}" fill="url(#posterBg)"/>`);else parts.push(`<rect width="${W}" height="${H}" fill="${xmlEscape(state.bgColor||'#fff')}"/>`);
+  if(pattern==='frame')parts.push(`<g fill="none" stroke="${xmlEscape(state.patternColor)}" opacity=".13"><rect x="38" y="38" width="${W-76}" height="${H-76}" stroke-width="10"/><rect x="60" y="60" width="${W-120}" height="${H-120}" stroke-width="3"/></g>`);else if(pattern!=='none')parts.push(`<rect width="${W}" height="${H}" fill="url(#bgPattern)" opacity=".13"/>`);
+  for(const l of state.layers){if(l.visible===false)continue;const opacity=l.opacity==null?1:l.opacity,rot=l.rotation||0,filter=filterId(l),filterAttr=filter?` filter="url(#${filter})"`:'';
+    if(l.type==='text'){
+      const box=layerBox(l),lines=String(l.text||'').split('\n'),lh=l.fontSize*(l.lineHeight||1.05),total=lines.length*lh;let x=l.x,anchor='middle';if(l.align==='left'){x=l.x-box.w/2;anchor='start'}else if(l.align==='right'){x=l.x+box.w/2;anchor='end'}
+      let fill=xmlEscape(l.color||'#111');if(l.fillMode==='gradient'){const gid='fill'+l.id.replace(/[^a-zA-Z0-9_-]/g,'');defs.push(`<linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="${xmlEscape(l.color||'#111')}"/><stop offset="100%" stop-color="${xmlEscape(l.color2||'#FFB703')}"/></linearGradient>`);fill=`url(#${gid})`}
+      const stroke=(+l.strokeWidth||0)>0?` stroke="${xmlEscape(l.strokeColor||'#fff')}" stroke-width="${(+l.strokeWidth)*2}" stroke-linejoin="round" paint-order="stroke fill"`:'';
+      const spans=lines.map((line,i)=>`<tspan x="${x}" y="${l.y-total/2+lh*i+lh/2}">${xmlEscape(line)}</tspan>`).join('');parts.push(`<text transform="rotate(${rot} ${l.x} ${l.y})" font-family="${xmlEscape(l.fontFamily||'sans-serif')}" font-size="${l.fontSize}" font-weight="${l.fontWeight||400}" letter-spacing="${l.letterSpacing||0}" text-anchor="${anchor}" dominant-baseline="middle" fill="${fill}"${stroke} opacity="${opacity}"${filterAttr}>${spans}</text>`);
+    }else if(l.type==='image'){
+      const iid='img'+l.id.replace(/[^a-zA-Z0-9_-]/g,'');const sh=(l.shadowBlur||l.shadowX||l.shadowY)?`<feDropShadow dx="${l.shadowX||0}" dy="${l.shadowY||0}" stdDeviation="${(l.shadowBlur||0)/2}" flood-color="${xmlEscape(l.shadowColor||'#000')}"/>`:'';defs.push(`<filter id="${iid}Filter"><feComponentTransfer><feFuncR type="linear" slope="${(l.brightness||100)/100}"/><feFuncG type="linear" slope="${(l.brightness||100)/100}"/><feFuncB type="linear" slope="${(l.brightness||100)/100}"/></feComponentTransfer><feColorMatrix type="saturate" values="${(l.saturation==null?100:l.saturation)/100}"/>${sh}</filter>`);parts.push(`<image x="${l.x-l.w/2}" y="${l.y-l.h/2}" width="${l.w}" height="${l.h}" href="${xmlEscape(l.src)}" preserveAspectRatio="xMidYMid ${l.fit==='cover'?'slice':'meet'}" opacity="${opacity}" filter="url(#${iid}Filter)"/>${l.strokeWidth?`<rect x="${l.x-l.w/2}" y="${l.y-l.h/2}" width="${l.w}" height="${l.h}" fill="none" stroke="${xmlEscape(l.strokeColor||'#fff')}" stroke-width="${l.strokeWidth}"/>`:''}`);
+    }else if(l.type==='path'){
+      const pts=l.points||[];if(!pts.length)continue;let ink='';if(pts.length===1)ink=`<circle cx="${pts[0].x}" cy="${pts[0].y}" r="${(l.strokeWidth||4)/2}" fill="${xmlEscape(l.color)}"/>`;for(let i=1;i<pts.length;i++){const a=pts[i-1],p=pts[i],pressure=Math.max(.15,((a.p==null?.5:a.p)+(p.p==null?.5:p.p))/2),factor=l.tool==='marker'?1.15:l.tool==='pencil'?.68:(.4+pressure*1.2),width=(l.strokeWidth||4)*factor,smooth=(l.smoothness==null?60:l.smoothness)/100,cx=a.x+(p.x-a.x)*smooth*.5,cy=a.y+(p.y-a.y)*smooth*.5,d=`M ${a.x} ${a.y} Q ${cx} ${cy} ${p.x} ${p.y}`;if(l.tool==='pencil')ink+=`<path d="${d}" fill="none" stroke="${xmlEscape(l.color)}" stroke-width="${Math.max(1,width*.55)}" stroke-linecap="round" opacity=".34" transform="translate(1 -1)"/>`;ink+=`<path d="${d}" fill="none" stroke="${xmlEscape(l.color)}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`}parts.push(`<g transform="translate(${l.x} ${l.y}) rotate(${rot})" opacity="${opacity}"${l.tool==='marker'?' style="mix-blend-mode:multiply"':''}${filterAttr}>${ink}</g>`);
+    }else{
+      const w=l.w,h=l.h,sw=l.strokeWidth||0,stroke=xmlEscape(l.strokeColor||l.color),color=xmlEscape(l.color),tf=`transform="translate(${l.x} ${l.y}) rotate(${rot})" opacity="${opacity}"${filterAttr}`;let shape='';
+      if(l.shape==='circle')shape=`<circle r="${w/2}" fill="${color}"${sw?` stroke="${stroke}" stroke-width="${sw}"`:''}/>`;
+      else if(l.shape==='ring')shape=`<circle r="${w/2}" fill="none" stroke="${color}" stroke-width="${sw||Math.max(6,h*.12)}"/>`;
+      else if(l.shape==='rect')shape=`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="${color}"${sw?` stroke="${stroke}" stroke-width="${sw}"`:''}/>`;
+      else if(l.shape==='line')shape=`<rect x="${-w/2}" y="${-Math.max(4,h)/2}" width="${w}" height="${Math.max(4,h)}" fill="${color}"/>`;
+      else if(l.shape==='frame')shape=`<g fill="none" stroke="${color}" stroke-width="${sw||8}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}"/><rect x="${-w/2+14}" y="${-h/2+14}" width="${w-28}" height="${h-28}" stroke-width="${Math.max(2,(sw||8)*.32)}"/></g>`;
+      else if(l.shape==='arch')shape=`<path d="M${-w/2} ${h/2}V${-h*.14}Q${-w/2} ${-h/2} 0 ${-h/2}Q${w/2} ${-h/2} ${w/2} ${-h*.14}V${h/2}" fill="none" stroke="${color}" stroke-width="${sw||10}"/>`;
+      else if(['star','burst','diamond','triangle'].includes(l.shape)){const n=l.shape==='diamond'?4:l.shape==='triangle'?3:l.shape==='star'?10:32,pts=[];for(let i=0;i<n;i++){const radius=l.shape==='diamond'?Math.min(w,h)*.5:l.shape==='triangle'?Math.min(w,h)*.52:l.shape==='star'?(i%2===0?Math.min(w,h)*.5:Math.min(w,h)*.22):(i%2===0?Math.min(w,h)*.5:Math.min(w,h)*.35),a=-Math.PI/2+i*Math.PI*2/n;pts.push(`${Math.cos(a)*radius},${Math.sin(a)*radius}`)}shape=`<polygon points="${pts.join(' ')}" fill="${color}"${sw?` stroke="${stroke}" stroke-width="${sw}"`:''}/>`}
+      else if(l.shape==='flower'){const r=Math.min(w,h)*.34,petals=[];for(let i=0;i<8;i++)petals.push(`<ellipse cy="${-r*.72}" rx="${r*.27}" ry="${r*.48}" transform="rotate(${i*45})" fill="${color}"/>`);shape=petals.join('')+`<circle r="${r*.32}" fill="${stroke}"/>`}
+      else if(l.shape==='lotus')shape=`<path d="M${-w/2} 0Q${-w*.275} ${-h*.5} 0 0Q${w*.275} ${-h*.5} ${w/2} 0Q${w*.25} ${h*.7} 0 ${h/2}Q${-w*.25} ${h*.7} ${-w/2} 0Z" fill="${color}"${sw?` stroke="${stroke}" stroke-width="${sw}"`:''}/><path d="M0 ${h*.43}Q${-w*.12} 0 0 ${-h*.45}Q${w*.12} 0 0 ${h*.43}" fill="none" stroke="${stroke}" stroke-width="${Math.max(2,sw||3)}"/>`;
+      parts.push(`<g ${tf}>${shape}</g>`);
+    }
+  }
+  if(state.texture&&state.texture!=='none'&&state.textureAmount>0)parts.push(`<rect width="${W}" height="${H}" fill="#57452f" opacity="${Math.min(.35,state.textureAmount/180)}" filter="url(#printTexture)" style="mix-blend-mode:multiply"/>`);
+  return `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}px" height="${H}px" viewBox="0 0 ${W} ${H}"><defs>${defs.join('')}</defs>${parts.join('')}</svg>`;
+}
+$('exportSvgBtn').addEventListener('click',()=>{downloadBlob(new Blob([exportSvg()],{type:'image/svg+xml;charset=utf-8'}),'typography-poster-editable.svg')});
+$('printPosterBtn').addEventListener('click',()=>window.print());
+window.addEventListener('beforeprint',()=>{exporting=true;draw()});window.addEventListener('afterprint',()=>{exporting=false;draw()});
+function exportImage(kind){
+  exporting=true; draw();
+  canvas.toBlob(blob=>{
+    downloadBlob(blob, kind==='png'?'typography-poster.png':'typography-poster.jpg');
+    exporting=false; draw();
+  }, kind==='png'?'image/png':'image/jpeg',0.92);
+}
+$('exportPngBtn').addEventListener('click',()=>exportImage('png'));
+$('exportJpgBtn').addEventListener('click',()=>exportImage('jpg'));
+function saveProject(){
+  const data=JSON.stringify({state,activeTemplate,selectedId},null,2);
+  downloadBlob(new Blob([data],{type:'application/json'}),'my-poster-project.json');
+}
+$('saveJsonBtn').addEventListener('click',saveProject);
+$('saveJsonBtn2').addEventListener('click',saveProject);
+$('openJsonBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return;
+  f.text().then(txt=>{
+    try{
+      const data=JSON.parse(txt);
+      state=data.state; activeTemplate=data.activeTemplate||'bold'; selectedId=data.selectedId||null;
+      canvas.width=state.canvasW||1080; canvas.height=state.canvasH||1350;
+      syncAllControls(); draw(); pushHistory(true);
+      alert('Project khul gaya! ✅ Ab edit karo.');
+    }catch(err){ alert('Ye file sahi project file nahi hai.'); }
+  });
+  e.target.value='';
+});
+$('resetBtn').addEventListener('click',()=>{
+  if(confirm('Wapas shuruaat se shuru karun? Current poster reset ho jayega.')){
+    state=templateBold(); activeTemplate='bold'; selectedId=null;
+    canvas.width=1080; canvas.height=1350; $('sizeSelect').value='1080x1350';
+    syncAllControls(); draw(); pushHistory(true);
+  }
+});
+
+/* ---------- INIT ---------- */
+(function init(){
+  try{
+    if(!localStorage.getItem('typestudio-project-pro-v3')&&localStorage.getItem('typestudio-project'))localStorage.setItem('typestudio-project-legacy-v1',localStorage.getItem('typestudio-project'));
+    const saved=JSON.parse(localStorage.getItem('typestudio-project-pro-v3'));
+    if(saved && saved.state && saved.state.layers){
+      state=saved.state; activeTemplate=saved.activeTemplate||'bold';
+      canvas.width=state.canvasW||1080; canvas.height=state.canvasH||1350;
+    }
+  }catch(e){}
+  syncAllControls();
+  draw();
+  setZoom(1,true);
+  pushHistory(true);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>draw());
+})();
+</script>
+</body>
+</html>
